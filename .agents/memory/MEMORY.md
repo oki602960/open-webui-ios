@@ -1,0 +1,4 @@
+- [Open WebUI sidebar layout](openwebui-sidebar.md) — sidebar is ONE width-animated element (in-flow desktop, fixed mobile); page content roots must drop the `--sidebar-width` max-w offset and use `min-w-0`.
+- [Open WebUI code preview](openwebui-codeblock-preview.md) — real HTML/SVG preview is inline in CodeBlock.svelte (Artifacts.svelte is dead code); chat-area overlays use fixed + #chat-container getBoundingClientRect.
+- [i18n locale JSON formatting](locale-json-formatting.md) — translation.json files are tab-indented; never round-trip through json.dump (reformats whole file), insert keys textually.
+- [Open WebUI admin panel as modal](openwebui-admin-modal.md) — add `embedded` prop to admin tab components to bypass `$page.url.pathname`-based tabs when reused in a modal instead of routed pages.

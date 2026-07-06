@@ -1,0 +1,1 @@
+<!-- Empty: server-side redirect handled by +page.ts -->
