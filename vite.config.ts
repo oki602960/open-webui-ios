@@ -1,8 +1,7 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-
-const BACKEND_URL = 'https://oki602960-backend.hf.space';
+import { BACKEND_URL } from './backend/backendConfig';
 
 export default defineConfig({
         server: {
@@ -11,6 +10,9 @@ export default defineConfig({
                 allowedHosts: true,
                 watch: {
                         ignored: ['**/.local/**']
+                },
+                fs: {
+                        allow: ['.']
                 },
                 hmr: {
                         protocol: 'wss',

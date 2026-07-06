@@ -1,11 +1,12 @@
 import { browser, dev } from '$app/environment';
+import { BACKEND_URL } from '../../backend/backendConfig';
 
 export const APP_NAME = 'Open WebUI';
 
 export const EXTERNAL_BACKEND_TOKEN = 'connect';
 
 export const WEBUI_HOSTNAME = browser ? (dev ? `${location.hostname}:5173` : ``) : '';
-export const WEBUI_BASE_URL = 'https://oki602960-backend.hf.space';
+export const WEBUI_BASE_URL = BACKEND_URL;
 export const WEBUI_API_BASE_URL = `${WEBUI_BASE_URL}/api/v1`;
 
 export const OLLAMA_API_BASE_URL = `${WEBUI_BASE_URL}/ollama`;
