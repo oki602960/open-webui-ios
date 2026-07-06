@@ -1033,11 +1033,16 @@
                         return null;
                 });
 
+                // `undefined` means "couldn't confirm either way" (timed out / network error),
+                // as opposed to `null` which means the backend explicitly rejected the session.
+                // We must not treat a slow/flaky connection the same as an invalid session,
+                // or we'd log users out just because a request was briefly slow.
                 const sessionUserPromise = localStorage.token
                         ? withTimeout(getSessionUser(localStorage.token), 10000).catch((error) => {
-                                        if (error?.message !== 'timeout') {
-                                                toast.error(`${error}`);
+                                        if (error?.message === 'timeout') {
+                                                return undefined;
                                         }
+                                        toast.error(`${error}`);
                                         return null;
                           })
                         : Promise.resolve(null);
@@ -1067,7 +1072,22 @@
                                 const encodedUrl = encodeURIComponent(currentUrl);
 
                                 if (localStorage.token) {
-                                        const sessionUser = await sessionUserPromise;
+                                        let sessionUser = await sessionUserPromise;
+
+                                        if (sessionUser === undefined) {
+                                                // First attempt timed out — the connection is slow, not
+                                                // necessarily invalid. Give it one more, longer try before
+                                                // treating the user as logged out.
+                                                sessionUser = await withTimeout(
+                                                        getSessionUser(localStorage.token),
+                                                        20000
+                                                ).catch((error) => {
+                                                        if (error?.message !== 'timeout') {
+                                                                toast.error(`${error}`);
+                                                        }
+                                                        return undefined;
+                                                });
+                                        }
 
                                         if (sessionUser) {
                                                 await user.set(sessionUser);
@@ -1087,10 +1107,19 @@
                                                                 })
                                                                 .catch(() => {});
                                                 }
-                                        } else {
-                                                // Redirect Invalid Session User to /auth Page
+                                        } else if (sessionUser === null) {
+                                                // Backend explicitly rejected the session — Redirect to /auth
                                                 localStorage.removeItem('token');
                                                 await goto(`/auth?redirect=${encodedUrl}`);
+                                        } else {
+                                                // Still couldn't confirm the session (e.g. offline). Let the
+                                                // user keep their token and show the app in a logged-out-looking
+                                                // state rather than force a destructive logout.
+                                                toast.error(
+                                                        $i18n.t(
+                                                                "Couldn't verify your session. Check your connection and refresh."
+                                                        )
+                                                );
                                         }
                                 } else {
                                         // Don't redirect if we're already on the auth page
