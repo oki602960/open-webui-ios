@@ -103,6 +103,14 @@
         let loaded = false;
         let tokenTimer = null;
 
+        const hideSplashScreen = () => {
+                const splashScreen = document.getElementById('splash-screen');
+                if (!splashScreen) return;
+
+                splashScreen.classList.add('splash-screen-hidden');
+                setTimeout(() => splashScreen.remove(), 250);
+        };
+
         let showRefresh = false;
 
         let showSyncStatsModal = false;
@@ -999,9 +1007,44 @@
                         }
                 });
 
+                // Initialize i18n right away so it isn't gated behind network requests.
+                initI18n('pl-PL');
+                dayjs.locale('pl');
+
+                // Background: pre-fetch available languages for Settings UI without blocking splash
+                getLanguages().catch(() => {});
+
+                const withTimeout = (promise, ms) =>
+                        Promise.race([
+                                promise,
+                                new Promise((_, reject) =>
+                                        setTimeout(() => reject(new Error('timeout')), ms)
+                                )
+                        ]);
+
+                // The session check only needs the locally stored token, not the backend
+                // config response, so fire both requests off in parallel instead of
+                // waiting for the config to come back first.
+                const backendConfigPromise = withTimeout(getBackendConfig(), 10000).catch((error) => {
+                        if (error?.authRedirect) {
+                                throw error;
+                        }
+                        console.error('Error loading backend config:', error);
+                        return null;
+                });
+
+                const sessionUserPromise = localStorage.token
+                        ? withTimeout(getSessionUser(localStorage.token), 10000).catch((error) => {
+                                        if (error?.message !== 'timeout') {
+                                                toast.error(`${error}`);
+                                        }
+                                        return null;
+                          })
+                        : Promise.resolve(null);
+
                 let backendConfig = null;
                 try {
-                        backendConfig = await getBackendConfig();
+                        [backendConfig] = await Promise.all([backendConfigPromise, sessionUserPromise]);
                 } catch (error) {
                         if (error?.authRedirect) {
                                 // Forward-auth proxy is redirecting to an external login page.
@@ -1009,16 +1052,7 @@
                                 window.location.href = '/';
                                 return;
                         }
-                        console.error('Error loading backend config:', error);
                 }
-                // Initialize i18n even if we didn't get a backend config,
-                // so `/error` can show something that's not `undefined`.
-
-                initI18n('pl-PL');
-                dayjs.locale('pl');
-
-                // Background: pre-fetch available languages for Settings UI without blocking splash
-                getLanguages().catch(() => {});
 
                 if (backendConfig) {
                         // Save Backend Status to Store
@@ -1033,10 +1067,7 @@
                                 const encodedUrl = encodeURIComponent(currentUrl);
 
                                 if (localStorage.token) {
-                                        const sessionUser = await getSessionUser(localStorage.token).catch((error) => {
-                                                toast.error(`${error}`);
-                                                return null;
-                                        });
+                                        const sessionUser = await sessionUserPromise;
 
                                         if (sessionUser) {
                                                 await user.set(sessionUser);
@@ -1090,7 +1121,7 @@
 
                         await loadingProgress.set(100);
 
-                        document.getElementById('splash-screen')?.remove();
+                        hideSplashScreen();
 
                         const audio = new Audio(`/audio/greeting.mp3`);
                         const playAudio = () => {
@@ -1102,7 +1133,7 @@
 
                         loaded = true;
                 } else {
-                        document.getElementById('splash-screen')?.remove();
+                        hideSplashScreen();
                         loaded = true;
                 }
 

@@ -93,6 +93,11 @@
         </head>
 
         <body data-sveltekit-preload-data="hover">
+                <div id="splash-screen" class="splash-screen">
+                        <img src="/static/favicon.png" alt="" class="splash-screen-logo" />
+                        <div class="splash-screen-spinner"></div>
+                </div>
+
                 <div style="display: contents">%sveltekit.body%</div>
 
         </body>
@@ -101,6 +106,60 @@
                 html {
                         overflow-y: hidden !important;
                         overscroll-behavior-y: none;
+                }
+
+                .splash-screen {
+                        position: fixed;
+                        inset: 0;
+                        z-index: 9999;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 1rem;
+                        background-color: #ffffff;
+                }
+
+                html.dark .splash-screen {
+                        background-color: #171717;
+                }
+
+                .splash-screen-logo {
+                        width: 3rem;
+                        height: 3rem;
+                        border-radius: 0.75rem;
+                        animation: splash-screen-pulse 1.6s ease-in-out infinite;
+                }
+
+                .splash-screen-spinner {
+                        width: 1.5rem;
+                        height: 1.5rem;
+                        border-radius: 9999px;
+                        border: 2px solid rgba(120, 120, 120, 0.3);
+                        border-top-color: rgba(120, 120, 120, 0.9);
+                        animation: splash-screen-spin 0.8s linear infinite;
+                }
+
+                @keyframes splash-screen-pulse {
+                        0%,
+                        100% {
+                                opacity: 1;
+                        }
+                        50% {
+                                opacity: 0.55;
+                        }
+                }
+
+                @keyframes splash-screen-spin {
+                        to {
+                                transform: rotate(360deg);
+                        }
+                }
+
+                .splash-screen-hidden {
+                        opacity: 0;
+                        pointer-events: none;
+                        transition: opacity 0.2s ease-out;
                 }
         </style>
 </html>
