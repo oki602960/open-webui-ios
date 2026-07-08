@@ -2,7 +2,7 @@
         import { io } from 'socket.io-client';
         import { spring } from 'svelte/motion';
         import PyodideWorker from '$lib/workers/pyodide.worker?worker';
-        import { toast } from 'svelte-sonner';
+        import { toast, Toaster } from 'svelte-sonner';
 
         let loadingProgress = spring(0, {
                 stiffness: 0.05
@@ -1228,5 +1228,7 @@
 {#if $config?.features.enable_community_sharing}
         <SyncStatsModal bind:show={showSyncStatsModal} eventData={syncStatsEventData} />
 {/if}
+
+<Toaster richColors position="top-right" />
 
 
