@@ -1,0 +1,593 @@
+taki calkowicie. nowy wyglad ktory zastapi obecny calkowicie nowy od nowa ma miec toast sprawdz connection dokladnie jak ponizej "use client"
+
+import clsx from "clsx"
+import { type ReactNode, type Ref, useEffect, useRef, useState } from "react"
+import { mergeRefs } from "react-merge-refs"
+import { useResizeObserver } from "usehooks-ts"
+import { type SemanticColors, type Variants } from "../../types"
+import { CheckCircle, Info, Warning } from "../Icon"
+import s from "./Alert.module.css"
+
+export type AlertProps = {
+  /**
+   * Color for the button
+   * @default primary
+   */
+  color?: SemanticColors<
+    "primary" | "danger" | "success" | "info" | "discovery" | "caution" | "warning"
+  >
+  /**
+   * Style variant for the Button
+   * @default fill
+   */
+  variant?: Variants<"solid" | "soft" | "outline">
+  /** Title displayed in the alert. */
+  title?: ReactNode
+  /** Description text displayed in the alert */
+  description?: ReactNode
+  /** Actions associated with the Alert. */
+  actions?: ReactNode
+  /** Sets the placement of `actions` always on the end or the bottom. Default behavior is automatic placement based on sizing. */
+  actionsPlacement?: "end" | "bottom"
+  /** Optional override for the default indicator of the alert. When `false`, no indicator is shown. */
+  indicator?: ReactNode | false
+  /** Class applied to the alert container */
+  className?: string
+  /** Class applied to the actions container */
+  actionsClassName?: string
+  /** Ref applied to the alert container */
+  ref?: Ref<HTMLDivElement>
+}
+
+export const Alert = ({
+  color = "primary",
+  variant = "outline",
+  title,
+  description,
+  actions,
+  actionsPlacement,
+  indicator,
+  className,
+  actionsClassName,
+  ref,
+  ...restProps
+}: AlertProps) => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
+  const [actionsAutoPlacement, setActionsAutoPlacement] = useState<"end" | "bottom">("end")
+  // @ts-expect-error -- Type issue in usehooks-ts
+  const { width: containerWidth } = useResizeObserver({ ref: containerRef })
+
+  useEffect(() => {
+    const actionsWidth = actionsRef.current?.clientWidth ?? 0
+
+    if (actionsWidth && containerWidth) {
+      // If actions are larger than a third of the container width, wrap them.
+      const placement = actionsWidth > containerWidth / 3 ? "bottom" : "end"
+      setActionsAutoPlacement(placement)
+    }
+  }, [containerWidth])
+
+  return (
+    <div
+      ref={mergeRefs([ref, containerRef])}
+      className={clsx(s.Alert, className)}
+      data-variant={variant}
+      data-color={color}
+      role={color === "danger" ? "alert" : undefined}
+      data-actions-placement={actionsPlacement ?? actionsAutoPlacement}
+      {...restProps}
+    >
+      {indicator === false ? null : (
+        <div className={s.Indicator}>{indicator ?? <Indicator color={color} />}</div>
+      )}
+      <div className={s.Content}>
+        <div className={s.Message}>
+          {title && <div className={s.Title}>{title}</div>}
+          {description && <div className={s.Description}>{description}</div>}
+        </div>
+        {actions && (
+          <div className={clsx(s.Actions, actionsClassName)} ref={actionsRef}>
+            {actions}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export const Indicator = ({ color }: { color: AlertProps["color"] }) => {
+  // Choose a default icon based on the color (which signals intention)
+  switch (color) {
+    case "warning":
+    case "caution":
+    case "danger":
+      return <Warning />
+    case "success":
+      return <CheckCircle />
+    default:
+      return <Info />
+  }
+}
+
+.Alert {
+  display: flex;
+  align-items: center;
+  gap: var(--alert-gap);
+  width: 100%;
+  padding: var(--alert-gutter);
+  border-radius: var(--alert-border-radius);
+  font-size: var(--alert-font-size);
+  line-height: var(--alert-line-height);
+
+  &:where([data-actions-placement="bottom"]) {
+    align-items: flex-start;
+  }
+
+  /* =============================================
+    Variants
+  ============================================= */
+  &[data-variant="soft"] {
+    background-color: var(--alert-background-color);
+    box-shadow: 0 0 0 1px var(--alert-border-color) inset;
+    color: var(--alert-text-color);
+
+    &:where([data-color="primary"]) {
+      --alert-background-color: var(--color-background-primary-surface);
+      --alert-border-color: var(--color-border-primary-surface);
+      --alert-text-color: var(--color-text);
+    }
+
+    &:where([data-color="success"]) {
+      --alert-background-color: var(--color-background-success-surface);
+      --alert-border-color: var(--color-border-success-surface);
+      --alert-text-color: var(--color-text-success-surface);
+    }
+
+    &:where([data-color="warning"]) {
+      --alert-background-color: var(--color-background-warning-surface);
+      --alert-border-color: var(--color-border-warning-surface);
+      --alert-text-color: var(--color-text-warning-surface);
+    }
+
+    &:where([data-color="caution"]) {
+      --alert-background-color: var(--color-background-caution-surface);
+      --alert-border-color: var(--color-border-caution-surface);
+      --alert-text-color: var(--color-text-caution-surface);
+    }
+
+    &:where([data-color="danger"]) {
+      --alert-background-color: var(--color-background-danger-surface);
+      --alert-border-color: var(--color-border-danger-surface);
+      --alert-text-color: var(--color-text-danger-surface);
+    }
+
+    &:where([data-color="info"]) {
+      --alert-background-color: var(--color-background-info-surface);
+      --alert-border-color: var(--color-border-info-surface);
+      --alert-text-color: var(--color-text-info-surface);
+    }
+
+    &:where([data-color="discovery"]) {
+      --alert-background-color: var(--color-background-discovery-surface);
+      --alert-border-color: var(--color-border-discovery-surface);
+      --alert-text-color: var(--color-text-discovery-surface);
+    }
+  }
+
+  &[data-variant="solid"] {
+    background-color: var(--alert-background-color);
+    color: var(--alert-text-color);
+
+    &:where([data-color="primary"]) {
+      --alert-background-color: var(--color-background-primary-solid);
+      --alert-text-color: var(--color-text-primary-solid);
+    }
+
+    &:where([data-color="success"]) {
+      --alert-background-color: var(--color-background-success-solid);
+      --alert-text-color: var(--color-text-success-solid);
+    }
+
+    &:where([data-color="warning"]) {
+      --alert-background-color: var(--color-background-warning-solid);
+      --alert-text-color: var(--color-text-warning-solid);
+    }
+
+    &:where([data-color="caution"]) {
+      --alert-background-color: var(--color-background-caution-solid);
+      --alert-text-color: var(--color-text-caution-solid);
+    }
+
+    &:where([data-color="danger"]) {
+      --alert-background-color: var(--color-background-danger-solid);
+      --alert-text-color: var(--color-text-danger-solid);
+    }
+
+    &:where([data-color="info"]) {
+      --alert-background-color: var(--color-background-info-solid);
+      --alert-text-color: var(--color-text-info-solid);
+    }
+
+    &:where([data-color="discovery"]) {
+      --alert-background-color: var(--color-background-discovery-solid);
+      --alert-text-color: var(--color-text-discovery-solid);
+    }
+  }
+
+  &[data-variant="outline"] {
+    box-shadow: 0 0 0 1px var(--alert-border-color) inset;
+    color: var(--alert-text-color);
+
+    &:where([data-color="primary"]) {
+      --alert-border-color: var(--color-border);
+      --alert-text-color: var(--color-text);
+    }
+
+    &:where([data-color="success"]) {
+      --alert-border-color: var(--color-border-success-outline);
+      --alert-text-color: var(--color-text-success-outline);
+    }
+
+    &:where([data-color="warning"]) {
+      --alert-border-color: var(--color-border-warning-outline);
+      --alert-text-color: var(--color-text-warning-outline);
+    }
+
+    &:where([data-color="caution"]) {
+      --alert-border-color: var(--color-border-caution-outline);
+      --alert-text-color: var(--color-text-caution-outline);
+    }
+
+    &:where([data-color="danger"]) {
+      --alert-border-color: var(--color-border-danger-outline);
+      --alert-text-color: var(--color-text-danger-outline);
+    }
+
+    &:where([data-color="info"]) {
+      --alert-border-color: var(--color-border-info-outline);
+      --alert-text-color: var(--color-text-info-outline);
+    }
+
+    &:where([data-color="discovery"]) {
+      --alert-border-color: var(--color-border-discovery-outline);
+      --alert-text-color: var(--color-text-discovery-outline);
+    }
+  }
+}
+
+.Content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+
+  :where(.Alert[data-actions-placement="bottom"]) & {
+    display: block;
+  }
+}
+
+.Indicator {
+  svg {
+    width: var(--alert-indicator-size, 20px);
+    height: var(--alert-indicator-size, 20px);
+  }
+}
+
+.Message {
+  flex: 1;
+  min-width: 0;
+}
+
+.Title {
+  font-weight: var(--alert-title-font-weight);
+  text-wrap: pretty;
+
+  /* Slight spacing when paired with a description */
+  ~ .Description {
+    margin-top: 2px;
+  }
+}
+
+.Description {
+  opacity: 1;
+  text-wrap: pretty;
+}
+
+.Actions {
+  display: flex;
+  gap: spacing(2);
+
+  :where(.Alert[data-actions-placement="end"]) & {
+    align-self: center;
+    /* Additional padding between right side or actions */
+    margin-left: var(--alert-gutter);
+  }
+
+  :where(.Alert[data-actions-placement="bottom"]) & {
+    margin-top: var(--alert-gutter);
+  }
+}
+
+import { type Meta } from "@storybook/react"
+import { Button } from "../Button"
+import { Lightbulb } from "../Icon"
+import { TextLink } from "../TextLink"
+import { Alert, type AlertProps } from "./"
+
+const meta: Meta<AlertProps> = {
+  title: "Components/Alert",
+  component: Alert,
+  argTypes: {
+    actions: { control: false },
+  },
+} satisfies Meta<typeof Alert>
+
+export default meta
+
+export const Base = (args: AlertProps) => <Alert {...args} />
+
+Base.args = {
+  title: "Scheduled maintenance",
+  description: "We'll be offline 2 - 4 AM UTC on July 14 while we upgrade our database.",
+  actions: (
+    <Button color="primary" variant="soft" pill>
+      Dismiss
+    </Button>
+  ),
+}
+
+export const TitleOnly = (args: AlertProps) => (
+  <div className="mt-4">
+    <Alert {...args} />
+  </div>
+)
+
+TitleOnly.args = {
+  title: "Your current access level limits what you can view or modify",
+}
+
+TitleOnly.parameters = {
+  layout: "padded",
+  docs: {
+    source: {
+      code: `<Alert title="Your current access level limits what you can view or modify" />`,
+    },
+  },
+}
+
+export const DescriptionOnly = (args: AlertProps) => <Alert {...args} />
+
+DescriptionOnly.args = {
+  description: (
+    <>
+      We're working on centralizing SCIM and invite settings. For now, setup is handled within
+      individual product settings. <TextLink href="#">Learn more</TextLink>
+    </>
+  ),
+}
+
+export const DismissibleActions = (args: AlertProps) => <Alert {...args} />
+
+DismissibleActions.args = {
+  className: "items-start",
+  title: "Try our new dashboard layout",
+  description:
+    "We've introduced a streamlined layout that makes using the dashboard even easier. You can switch back any time.",
+  actions: (
+    <>
+      <Button color="primary" variant="soft" pill>
+        Dismiss
+      </Button>
+      <Button color="primary" variant="solid" pill>
+        Try it
+      </Button>
+    </>
+  ),
+}
+
+DismissibleActions.parameters = {
+  layout: "padded",
+  docs: {
+    source: {
+      code: `<Alert
+  className="items-start"
+  title="Try our new dashboard layout"
+  description="We've introduced a streamlined layout that makes using the dashboard even easier. You can switch back any time."
+  actions={(
+    <>
+      <Button color="primary" variant="soft" pill>
+        Dismiss
+      </Button>
+      <Button color="primary" variant="solid" pill>
+        Try it
+      </Button>
+    </>
+  )},
+/>`,
+    },
+  },
+}
+
+export const Dismissible = (args: AlertProps) => <Alert {...args} />
+
+Dismissible.args = {
+  title: "Thank you!",
+  description:
+    "Your application has been received. We will review your application and respond within the next 48 hours.",
+  onDismiss: () => {},
+}
+
+export const Actions = (args: AlertProps) => <Alert {...args} />
+
+Actions.args = {
+  title: "Password expires in 3 days",
+  description: "Update it now to avoid losing access to your account.",
+  color: "warning",
+  variant: "soft",
+  actions: (
+    <Button color="primary" pill>
+      Update password
+    </Button>
+  ),
+}
+
+Actions.parameters = {
+  layout: "padded",
+  docs: {
+    source: {
+      code: `<Alert
+  variant="soft"
+  color="warning"
+  title="Password expires in 3 days"
+  description="Update it now to avoid losing access to your account."
+  actions={<Button color="primary" pill>Update password</Button>}
+/>`,
+    },
+  },
+}
+
+export const ActionsPlacement = (args: AlertProps) => <Alert {...args} />
+
+ActionsPlacement.args = {
+  title: "Our terms of service has been updated",
+  description:
+    "We've updated our terms to clarify how we handle data, billing, and user permissions. Please review and accept the latest terms to avoid impacting your service.",
+  actionsPlacement: "bottom",
+  actions: (
+    <>
+      <Button color="primary" variant="soft" pill>
+        Set reminder
+      </Button>
+      <Button color="primary" variant="solid" pill>
+        Review terms
+      </Button>
+    </>
+  ),
+}
+
+ActionsPlacement.parameters = {
+  docs: {
+    source: {
+      code: `<Alert
+  title="Our terms of service has been updated"
+  description="We've updated our terms to clarify how we handle data, billing, and user permissions. Please review and accept the latest terms to avoid impacting your service."
+  actions={(
+    <>
+      <Button color="primary" pill variant="soft">Set reminder</Button>
+      <Button color="primary" pill variant="solid">Review terms</Button>
+    </>
+  )}
+  actionsPlacement="bottom"
+/>`,
+    },
+  },
+}
+
+export const Indicator = (args: AlertProps) => <Alert {...args} />
+
+Indicator.args = {
+  description: (
+    <>
+      We're working on centralizing SCIM and invite settings. For now, setup is handled within
+      individual product settings. <TextLink href="#">Learn more</TextLink>
+    </>
+  ),
+  indicator: <Lightbulb />,
+}
+
+Indicator.parameters = {
+  docs: {
+    source: {
+      code: `<Alert
+  indicator={<Lightbulb />}
+  description={(
+    <>
+      We're working on centralizing SCIM and invite settings. For now, setup is handled within
+      individual product settings. <TextLink href="#">Learn more</TextLink>
+    </>
+  )}
+/>`,
+    },
+  },
+}
+
+export const NoIndicator = (args: AlertProps) => <Alert {...args} />
+
+NoIndicator.args = {
+  description:
+    "Version 2.18.5 rolls out behind-the-scenes tweaks to caching and background sync. You don’t need to do anything—updates apply automatically the next time you open the app. Most changes are performance-related; if you notice smoother scrolling or slightly faster load times, that's why.",
+  indicator: false,
+}
+
+NoIndicator.parameters = {
+  docs: {
+    source: {
+      code: `<Alert
+  indicator={false}
+  description="Version 2.18.5 rolls out behind-the-scenes tweaks to caching and background sync. You don’t need to do anything—updates apply automatically the next time you open the app. Most changes are performance-related; if you notice smoother scrolling or slightly faster load times, that's why."
+/>`,
+    },
+  },
+}
+
+const COLOR_OPTIONS = [
+  "primary",
+  "success",
+  "danger",
+  "warning",
+  "caution",
+  "info",
+  "discovery",
+] as const
+
+export const Colors = (args: AlertProps) => (
+  <div className="pt-1 pb-6 w-full max-w-[500px] mx-auto">
+    <RowMatrix
+      rowLabels={COLOR_OPTIONS}
+      renderRow={(row) => (
+        <Alert
+          color={COLOR_OPTIONS[row]}
+          {...args}
+          description={
+            <>
+              Track status updates on <TextLink color="currentcolor">status.openai.com</TextLink>
+            </>
+          }
+        />
+      )}
+    />
+  </div>
+)
+
+Colors.args = {
+  variant: "outline",
+  title: "Scheduled maintenance on Saturday, 2-4 AM PT",
+}
+
+Colors.parameters = {
+  layout: "padded",
+  controls: { include: ["variant"] },
+}
+
+Colors.argTypes = {
+  variant: { control: "select" },
+}
+
+const RowMatrix = ({
+  rowLabels,
+  renderRow,
+}: {
+  rowLabels: Readonly<string[]>
+  renderRow: (rowIndex: number) => React.ReactNode
+}) => (
+  <div className="flex flex-col gap-6">
+    {rowLabels.map((row, ri) => (
+      <div key={ri} className="flex items-center">
+        <div className="text-right text-tertiary text-sm mr-4 -ml-3 min-w-[4rem]">{row}</div>
+        <div className="flex-1">{renderRow(ri)}</div>
+      </div>
+    ))}
+  </div>
+)

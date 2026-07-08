@@ -863,92 +863,93 @@ body {
         padding-bottom: 2rem; /* space for the bottom toolbar */
 }
 
-/* ─── Toast — pełny redesign, styl Alert ─── */
+/* ─── Toast — Alert.module.css soft variant ─── */
 [data-sonner-toaster] {
         --width: 380px;
 }
 
-/* Kontener (li) — pozycjonowanie sonner zostawia, my resetujemy wygląd */
+/*
+ * .ow-toast  →  .Alert
+ * alert-gap  = 12px  |  alert-gutter = 12px 16px  |  border-radius = 10px
+ * font-size  = 13px  |  line-height  = 1.4
+ * align-items: center  (matches Alert default, not flex-start)
+ */
 .ow-toast {
         box-sizing: border-box;
         width: var(--width);
         display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
         gap: 12px;
-        padding: 14px 16px;
-        border-radius: 12px;
-        border: 1px solid;
+        padding: 12px 16px;
+        border-radius: 10px;
         font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
         font-size: 13px;
-        line-height: 1.45;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0 transparent;
-        cursor: default;
+        line-height: 1.4;
 }
 
-/* Warianty kolorystyczne — light */
+/* ── soft variant: background + inset shadow border (no real border, no drop-shadow) ── */
 .ow-toast--default {
-        background-color: #ffffff;
-        border-color: #e5e7eb;
+        background-color: #f9fafb;
+        box-shadow: 0 0 0 1px #e5e7eb inset;
         color: #111827;
 }
 
 .ow-toast--success {
-        background-color: hsl(142, 76%, 95%);
-        border-color: hsl(142, 69%, 80%);
-        color: hsl(142, 72%, 24%);
+        background-color: #f0fdf4;
+        box-shadow: 0 0 0 1px #bbf7d0 inset;
+        color: #15803d;
 }
 
 .ow-toast--error {
-        background-color: hsl(0, 86%, 97%);
-        border-color: hsl(0, 72%, 83%);
-        color: hsl(0, 72%, 36%);
+        background-color: #fef2f2;
+        box-shadow: 0 0 0 1px #fecaca inset;
+        color: #b91c1c;
 }
 
 .ow-toast--warning {
-        background-color: hsl(45, 96%, 95%);
-        border-color: hsl(37, 86%, 77%);
-        color: hsl(32, 95%, 32%);
+        background-color: #fffbeb;
+        box-shadow: 0 0 0 1px #fde68a inset;
+        color: #92400e;
 }
 
 .ow-toast--info {
-        background-color: hsl(213, 94%, 96%);
-        border-color: hsl(213, 80%, 81%);
-        color: hsl(213, 90%, 35%);
+        background-color: #eff6ff;
+        box-shadow: 0 0 0 1px #bfdbfe inset;
+        color: #1d4ed8;
 }
 
-/* Dark mode */
+/* ── dark mode — same inset-only approach ── */
 [data-theme='dark'] .ow-toast--default {
         background-color: #1c1c1e;
-        border-color: #2d2d2f;
+        box-shadow: 0 0 0 1px #3a3a3c inset;
         color: #f5f5f7;
 }
 
 [data-theme='dark'] .ow-toast--success {
-        background-color: hsl(142, 50%, 8%);
-        border-color: hsl(142, 50%, 22%);
-        color: hsl(142, 68%, 62%);
+        background-color: #052e16;
+        box-shadow: 0 0 0 1px #166534 inset;
+        color: #4ade80;
 }
 
 [data-theme='dark'] .ow-toast--error {
-        background-color: hsl(0, 60%, 8%);
-        border-color: hsl(0, 60%, 26%);
-        color: hsl(0, 80%, 68%);
+        background-color: #450a0a;
+        box-shadow: 0 0 0 1px #991b1b inset;
+        color: #f87171;
 }
 
 [data-theme='dark'] .ow-toast--warning {
-        background-color: hsl(38, 70%, 7%);
-        border-color: hsl(38, 70%, 26%);
-        color: hsl(38, 90%, 64%);
+        background-color: #431407;
+        box-shadow: 0 0 0 1px #92400e inset;
+        color: #fbbf24;
 }
 
 [data-theme='dark'] .ow-toast--info {
-        background-color: hsl(213, 70%, 7%);
-        border-color: hsl(213, 70%, 26%);
-        color: hsl(213, 85%, 65%);
+        background-color: #082f49;
+        box-shadow: 0 0 0 1px #1e3a8a inset;
+        color: #60a5fa;
 }
 
-/* Ikona */
+/* ── .Indicator → [data-icon]: 20x20, vertically centered (Alert default) ── */
 .ow-toast [data-icon] {
         display: flex !important;
         align-items: center !important;
@@ -956,33 +957,37 @@ body {
         flex-shrink: 0 !important;
         width: 20px !important;
         height: 20px !important;
-        margin: 1px 0 0 0 !important;
+        margin: 0 !important;
+        position: static !important;
 }
 
 .ow-toast [data-icon] svg {
         width: 20px !important;
         height: 20px !important;
+        flex-shrink: 0 !important;
 }
 
-/* Obszar tekstu */
+/* ── .Content → [data-content]: flex:1, column ── */
 .ow-toast [data-content] {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        flex: 1;
-        min-width: 0;
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        gap: 0 !important;
 }
 
-/* Tytuł */
+/* ── .Title: font-weight 500, text-wrap: pretty ── */
 .ow-toast-title {
-        font-weight: 600;
+        font-weight: 500;
         font-size: 13px;
-        line-height: 1.35;
+        line-height: 1.4;
+        text-wrap: pretty;
 }
 
-/* Opis */
+/* ── .Description: same size, margin-top 2px when below title, full opacity ── */
 .ow-toast-description {
-        font-size: 12px;
-        line-height: 1.5;
-        opacity: 0.78;
+        font-size: 13px;
+        line-height: 1.4;
+        text-wrap: pretty;
+        margin-top: 2px;
 }
