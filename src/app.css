@@ -863,65 +863,126 @@ body {
         padding-bottom: 2rem; /* space for the bottom toolbar */
 }
 
-/* ─── Toast (svelte-sonner) — Alert soft/outline style ─── */
+/* ─── Toast — pełny redesign, styl Alert ─── */
 [data-sonner-toaster] {
-        --width: 370px;
-        --border-radius: 10px;
+        --width: 380px;
 }
 
-/* Base layout override for styled toasts */
-[data-sonner-toast][data-styled='true'] {
-        padding: 12px 14px !important;
-        border-radius: 10px !important;
-        gap: 10px !important;
-        align-items: flex-start !important;
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        /* Replace the 1px solid border with an inset shadow — matches Alert outline style */
-        border: none !important;
-        box-shadow: 0 0 0 1px var(--normal-border) inset, 0 2px 8px 0 rgb(0 0 0 / 0.07) !important;
+/* Kontener (li) — pozycjonowanie sonner zostawia, my resetujemy wygląd */
+.ow-toast {
+        box-sizing: border-box;
+        width: var(--width);
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid;
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0 transparent;
+        cursor: default;
 }
 
-/* richColors: use each type's own border-color variable for the inset shadow */
-[data-rich-colors='true'] [data-sonner-toast][data-type='success'][data-styled='true'] {
-        box-shadow: 0 0 0 1px var(--success-border) inset, 0 2px 8px 0 rgb(0 0 0 / 0.07) !important;
+/* Warianty kolorystyczne — light */
+.ow-toast--default {
+        background-color: #ffffff;
+        border-color: #e5e7eb;
+        color: #111827;
 }
 
-[data-rich-colors='true'] [data-sonner-toast][data-type='error'][data-styled='true'] {
-        box-shadow: 0 0 0 1px var(--error-border) inset, 0 2px 8px 0 rgb(0 0 0 / 0.07) !important;
+.ow-toast--success {
+        background-color: hsl(142, 76%, 95%);
+        border-color: hsl(142, 69%, 80%);
+        color: hsl(142, 72%, 24%);
 }
 
-[data-rich-colors='true'] [data-sonner-toast][data-type='warning'][data-styled='true'] {
-        box-shadow: 0 0 0 1px var(--warning-border) inset, 0 2px 8px 0 rgb(0 0 0 / 0.07) !important;
+.ow-toast--error {
+        background-color: hsl(0, 86%, 97%);
+        border-color: hsl(0, 72%, 83%);
+        color: hsl(0, 72%, 36%);
 }
 
-[data-rich-colors='true'] [data-sonner-toast][data-type='info'][data-styled='true'] {
-        box-shadow: 0 0 0 1px var(--info-border) inset, 0 2px 8px 0 rgb(0 0 0 / 0.07) !important;
+.ow-toast--warning {
+        background-color: hsl(45, 96%, 95%);
+        border-color: hsl(37, 86%, 77%);
+        color: hsl(32, 95%, 32%);
 }
 
-/* Icon — 20px, flush top */
-[data-sonner-toast] [data-icon] {
-        width: 20px !important;
-        height: 20px !important;
+.ow-toast--info {
+        background-color: hsl(213, 94%, 96%);
+        border-color: hsl(213, 80%, 81%);
+        color: hsl(213, 90%, 35%);
+}
+
+/* Dark mode */
+[data-theme='dark'] .ow-toast--default {
+        background-color: #1c1c1e;
+        border-color: #2d2d2f;
+        color: #f5f5f7;
+}
+
+[data-theme='dark'] .ow-toast--success {
+        background-color: hsl(142, 50%, 8%);
+        border-color: hsl(142, 50%, 22%);
+        color: hsl(142, 68%, 62%);
+}
+
+[data-theme='dark'] .ow-toast--error {
+        background-color: hsl(0, 60%, 8%);
+        border-color: hsl(0, 60%, 26%);
+        color: hsl(0, 80%, 68%);
+}
+
+[data-theme='dark'] .ow-toast--warning {
+        background-color: hsl(38, 70%, 7%);
+        border-color: hsl(38, 70%, 26%);
+        color: hsl(38, 90%, 64%);
+}
+
+[data-theme='dark'] .ow-toast--info {
+        background-color: hsl(213, 70%, 7%);
+        border-color: hsl(213, 70%, 26%);
+        color: hsl(213, 85%, 65%);
+}
+
+/* Ikona */
+.ow-toast [data-icon] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         flex-shrink: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
+        width: 20px !important;
+        height: 20px !important;
+        margin: 1px 0 0 0 !important;
 }
 
-[data-sonner-toast] [data-icon] svg {
+.ow-toast [data-icon] svg {
         width: 20px !important;
         height: 20px !important;
 }
 
-/* Title */
-[data-sonner-toast] [data-title] {
-        font-weight: 600 !important;
-        font-size: 13px !important;
-        line-height: 1.4 !important;
+/* Obszar tekstu */
+.ow-toast [data-content] {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        flex: 1;
+        min-width: 0;
 }
 
-/* Description */
-[data-sonner-toast] [data-description] {
-        font-size: 12.5px !important;
-        line-height: 1.45 !important;
+/* Tytuł */
+.ow-toast-title {
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 1.35;
+}
+
+/* Opis */
+.ow-toast-description {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.78;
 }

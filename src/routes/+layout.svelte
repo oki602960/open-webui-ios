@@ -1231,8 +1231,21 @@
 
 <Toaster
         position="top-right"
-        richColors
         theme={$theme === 'dark' || $theme === 'oled-dark' ? 'dark' : 'light'}
+        toastOptions={{
+                unstyled: true,
+                classes: {
+                        toast: 'ow-toast',
+                        title: 'ow-toast-title',
+                        description: 'ow-toast-description',
+                        success: 'ow-toast--success',
+                        error: 'ow-toast--error',
+                        warning: 'ow-toast--warning',
+                        info: 'ow-toast--info',
+                        default: 'ow-toast--default',
+                        loading: 'ow-toast--default'
+                }
+        }}
 />
 
 
