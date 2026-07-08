@@ -24,7 +24,7 @@
 
         let loaded = false;
 
-        let name = '';
+        let name = $user?.name ?? '';
         let bio = '';
 
         let _gender = '';
