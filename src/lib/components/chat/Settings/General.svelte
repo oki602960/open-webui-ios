@@ -238,7 +238,7 @@
                 <div class="">
                         <div class=" mb-1 text-sm font-medium">{$i18n.t('WebUI Settings')}</div>
 
-                        <div class="flex w-full justify-between font-normal">
+                        <div class="flex w-full justify-between font-normal py-1.5">
                                 <div class="self-center text-xs font-normal">{$i18n.t('Theme')}</div>
                                 <div class="flex items-center relative">
                                         <Select
@@ -267,7 +267,7 @@
                                 </div>
                         </div>
 
-                        <div class=" flex w-full justify-between">
+                        <div class="flex w-full justify-between py-1.5">
                                 <div class="self-center text-xs font-normal">{$i18n.t('Language')}</div>
                                 <div class="flex items-center relative">
                                         <Select
@@ -295,7 +295,7 @@
                                         </Select>
                                 </div>
                         </div>
-                        <div class="flex w-full justify-between">
+                        <div class="flex w-full justify-between py-1.5">
                                 <div class="self-center text-xs font-normal">{$i18n.t('Default Model')}</div>
                                 <div class="flex items-center relative">
                                         <Select
@@ -346,7 +346,7 @@
                         {/if}
 
                         <div>
-                                <div class=" py-0.5 flex w-full justify-between">
+                                <div class="py-1.5 flex w-full justify-between">
                                         <div class="self-center text-xs font-normal">{$i18n.t('Notifications')}</div>
 
                                         <button
