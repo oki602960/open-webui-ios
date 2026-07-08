@@ -1,7 +1,7 @@
 <script lang="ts">
         import { getContext, onMount, tick } from 'svelte';
         import { toast } from 'svelte-sonner';
-        import { config, models, settings, user, mobile } from '$lib/stores';
+        import { config, models, settings, user, mobile, showArchivedChats } from '$lib/stores';
         import { updateUserSettings } from '$lib/apis/users';
         import { getModels as _getModels } from '$lib/apis';
         import { goto } from '$app/navigation';
@@ -464,6 +464,12 @@
 
         let selectedTab = 'general';
 
+        $: if ($mobile && $showArchivedChats) {
+                show = true;
+                selectedTab = 'archived_chats';
+                showArchivedChats.set(false);
+        }
+
         // Function to handle sideways scrolling
         const scrollHandler = (event) => {
                 const settingsTabsContainer = document.getElementById('settings-tabs-container');
@@ -501,7 +507,7 @@
 </script>
 
 {#if $mobile}
-<MobileSettingsDrawer bind:show {getModels} {saveSettings} />
+<MobileSettingsDrawer bind:show bind:selectedTab {getModels} {saveSettings} />
 {:else}
 <Modal
         size="lg"

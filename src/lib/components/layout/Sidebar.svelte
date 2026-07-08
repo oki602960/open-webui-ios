@@ -689,6 +689,7 @@
         const isWindows = /Windows/i.test(navigator.userAgent);
 </script>
 
+{#if !$mobile}
 <ArchivedChatsModal
         bind:show={$showArchivedChats}
         onUpdate={async () => {
@@ -701,6 +702,7 @@
                 }
         }}
 />
+{/if}
 
 <ChannelModal
         bind:show={showCreateChannel}
