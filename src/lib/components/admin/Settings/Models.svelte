@@ -580,7 +580,7 @@
                                                         id="model-item-{model.id}"
                                                 >
                                                         <button
-                                                                class=" flex flex-1 text-left space-x-1 cursor-pointer w-full"
+                                                                class=" flex flex-1 text-left gap-0 cursor-pointer w-full"
                                                                 type="button"
                                                                 on:click={() => {
                                                                         selectedModelId = model.id;
@@ -612,25 +612,6 @@
                                                                         >
                                                                                 <div class="font-medium line-clamp-1 flex items-center gap-2">
                                                                                         {model.name}
-
-                                                                                        <Badge
-                                                                                                type={(model?.access_grants ?? []).some(
-                                                                                                        (g) =>
-                                                                                                                g.principal_type === 'user' &&
-                                                                                                                g.principal_id === '*' &&
-                                                                                                                g.permission === 'read'
-                                                                                                )
-                                                                                                        ? 'success'
-                                                                                                        : 'muted'}
-                                                                                                content={(model?.access_grants ?? []).some(
-                                                                                                        (g) =>
-                                                                                                                g.principal_type === 'user' &&
-                                                                                                                g.principal_id === '*' &&
-                                                                                                                g.permission === 'read'
-                                                                                                )
-                                                                                                        ? $i18n.t('Public')
-                                                                                                        : $i18n.t('Private')}
-                                                                                        />
                                                                                 </div>
                                                                         </Tooltip>
                                                                 </div>
