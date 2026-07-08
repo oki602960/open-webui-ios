@@ -1229,6 +1229,10 @@
         <SyncStatsModal bind:show={showSyncStatsModal} eventData={syncStatsEventData} />
 {/if}
 
-<Toaster position="top-right" />
+<Toaster
+        position="top-right"
+        richColors
+        theme={$theme === 'dark' || $theme === 'oled-dark' ? 'dark' : 'light'}
+/>
 
 
