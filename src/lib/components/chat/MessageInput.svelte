@@ -105,28 +105,16 @@
         };
 
         let _rafId: number;
-        let _multilineTimeout: ReturnType<typeof setTimeout>;
         const adjustHeight = () => {
                 if (!textareaEl) return;
                 cancelAnimationFrame(_rafId);
-                // Save current height before resetting so we can animate from it
-                const currentH = textareaEl.offsetHeight;
                 textareaEl.style.transition = 'none';
                 textareaEl.style.overflow = 'hidden';
                 textareaEl.style.height = 'auto';
                 const scrollH = textareaEl.scrollHeight;
                 const next = Math.min(scrollH, 240);
-                // Restore previous height so the animation has a starting point
-                textareaEl.style.height = `${currentH}px`;
-                // Force reflow so browser acknowledges the restored height
-                void textareaEl.offsetHeight;
-                const shrinking = next < currentH;
-                const duration = shrinking ? 300 : 220;
-                const easing = shrinking ? 'ease-out' : 'ease-in';
-                textareaEl.style.transition = `height ${duration}ms ${easing}`;
                 textareaEl.style.height = `${next}px`;
                 textareaEl.style.overflow = scrollH > 240 ? 'auto' : 'hidden';
-                clearTimeout(_multilineTimeout);
                 isMultiline = scrollH > 44 || prompt.includes('\n');
         };
 
