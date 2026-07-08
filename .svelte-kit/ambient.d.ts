@@ -39,10 +39,13 @@
  */
 declare module '$env/static/private' {
 	export const npm_command: string;
+	export const POETRY_PIP_NO_ISOLATE: string;
 	export const npm_config_userconfig: string;
 	export const COLORTERM: string;
+	export const POETRY_PIP_NO_PREFIX: string;
 	export const npm_config_cache: string;
 	export const NIX_BUILD_CORES: string;
+	export const POETRY_PIP_USE_PIP_CACHE: string;
 	export const REPL_OWNER: string;
 	export const DATABASE_URL: string;
 	export const configureFlags: string;
@@ -50,6 +53,7 @@ declare module '$env/static/private' {
 	export const mesonFlags: string;
 	export const __EGL_VENDOR_LIBRARY_FILENAMES: string;
 	export const shell: string;
+	export const POETRY_INSTALLER_MODERN_INSTALLATION: string;
 	export const depsHostHost: string;
 	export const NODE: string;
 	export const REPLIT_DOMAINS: string;
@@ -84,8 +88,11 @@ declare module '$env/static/private' {
 	export const CXX: string;
 	export const REPL_ID: string;
 	export const system: string;
+	export const PIP_CONFIG_FILE: string;
 	export const HOST_PATH: string;
+	export const REPLIT_PYTHON_LD_LIBRARY_PATH: string;
 	export const doInstallCheck: string;
+	export const REPLIT_PYTHONPATH: string;
 	export const HOME: string;
 	export const NIX_BINTOOLS: string;
 	export const LANG: string;
@@ -104,6 +111,7 @@ declare module '$env/static/private' {
 	export const GIT_ASKPASS: string;
 	export const PGUSER: string;
 	export const LD: string;
+	export const POETRY_CACHE_DIR: string;
 	export const buildPhase: string;
 	export const REPLIT_CONTAINER: string;
 	export const YARN_NPM_REGISTRY_SERVER: string;
@@ -115,8 +123,11 @@ declare module '$env/static/private' {
 	export const doCheck: string;
 	export const REPLIT_RTLD_LOADER: string;
 	export const npm_config_npm_version: string;
+	export const POETRY_PIP_FROM_PATH: string;
 	export const depsBuildBuild: string;
+	export const POETRY_VIRTUALENVS_CREATE: string;
 	export const REPLIT_DEV_DOMAIN: string;
+	export const PYTHONPATH: string;
 	export const TERM: string;
 	export const npm_package_name: string;
 	export const REPLIT_CLUSTER: string;
@@ -127,6 +138,7 @@ declare module '$env/static/private' {
 	export const REPL_LANGUAGE: string;
 	export const strictDeps: string;
 	export const SESSION_SECRET: string;
+	export const POETRY_CONFIG_DIR: string;
 	export const REPL_HOME: string;
 	export const TZDIR: string;
 	export const REPLIT_PID1_VERSION: string;
@@ -144,6 +156,7 @@ declare module '$env/static/private' {
 	export const GIT_EDITOR: string;
 	export const REPLIT_NIX_CHANNEL: string;
 	export const NIX_CFLAGS_COMPILE: string;
+	export const UV_PYTHON_PREFERENCE: string;
 	export const PGDATABASE: string;
 	export const patches: string;
 	export const PROMPT_DIRTRIM: string;
@@ -167,6 +180,7 @@ declare module '$env/static/private' {
 	export const XDG_DATA_DIRS: string;
 	export const REPL_IDENTITY_KEY: string;
 	export const REPLIT_HELIUM_ENABLED: string;
+	export const POETRY_DOWNLOAD_WITH_CURL: string;
 	export const OBJDUMP: string;
 	export const npm_config_noproxy: string;
 	export const PATH: string;
@@ -174,6 +188,7 @@ declare module '$env/static/private' {
 	export const npm_config_node_gyp: string;
 	export const DOCKER_CONFIG: string;
 	export const CC: string;
+	export const PYTHONUSERBASE: string;
 	export const NIX_CC: string;
 	export const __ETC_PROFILE_SOURCED: string;
 	export const depsBuildTargetPropagated: string;
@@ -182,6 +197,9 @@ declare module '$env/static/private' {
 	export const GLIBC_TUNABLES: string;
 	export const NIX_CC_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu: string;
 	export const npm_config_registry: string;
+	export const UV_PYTHON_DOWNLOADS: string;
+	export const POETRY_USE_USER_SITE: string;
+	export const UV_PROJECT_ENVIRONMENT: string;
 	export const REPL_PUBKEYS: string;
 	export const CONFIG_SHELL: string;
 	export const __structuredAttrs: string;
@@ -281,10 +299,13 @@ declare module '$env/static/public' {
 declare module '$env/dynamic/private' {
 	export const env: {
 		npm_command: string;
+		POETRY_PIP_NO_ISOLATE: string;
 		npm_config_userconfig: string;
 		COLORTERM: string;
+		POETRY_PIP_NO_PREFIX: string;
 		npm_config_cache: string;
 		NIX_BUILD_CORES: string;
+		POETRY_PIP_USE_PIP_CACHE: string;
 		REPL_OWNER: string;
 		DATABASE_URL: string;
 		configureFlags: string;
@@ -292,6 +313,7 @@ declare module '$env/dynamic/private' {
 		mesonFlags: string;
 		__EGL_VENDOR_LIBRARY_FILENAMES: string;
 		shell: string;
+		POETRY_INSTALLER_MODERN_INSTALLATION: string;
 		depsHostHost: string;
 		NODE: string;
 		REPLIT_DOMAINS: string;
@@ -326,8 +348,11 @@ declare module '$env/dynamic/private' {
 		CXX: string;
 		REPL_ID: string;
 		system: string;
+		PIP_CONFIG_FILE: string;
 		HOST_PATH: string;
+		REPLIT_PYTHON_LD_LIBRARY_PATH: string;
 		doInstallCheck: string;
+		REPLIT_PYTHONPATH: string;
 		HOME: string;
 		NIX_BINTOOLS: string;
 		LANG: string;
@@ -346,6 +371,7 @@ declare module '$env/dynamic/private' {
 		GIT_ASKPASS: string;
 		PGUSER: string;
 		LD: string;
+		POETRY_CACHE_DIR: string;
 		buildPhase: string;
 		REPLIT_CONTAINER: string;
 		YARN_NPM_REGISTRY_SERVER: string;
@@ -357,8 +383,11 @@ declare module '$env/dynamic/private' {
 		doCheck: string;
 		REPLIT_RTLD_LOADER: string;
 		npm_config_npm_version: string;
+		POETRY_PIP_FROM_PATH: string;
 		depsBuildBuild: string;
+		POETRY_VIRTUALENVS_CREATE: string;
 		REPLIT_DEV_DOMAIN: string;
+		PYTHONPATH: string;
 		TERM: string;
 		npm_package_name: string;
 		REPLIT_CLUSTER: string;
@@ -369,6 +398,7 @@ declare module '$env/dynamic/private' {
 		REPL_LANGUAGE: string;
 		strictDeps: string;
 		SESSION_SECRET: string;
+		POETRY_CONFIG_DIR: string;
 		REPL_HOME: string;
 		TZDIR: string;
 		REPLIT_PID1_VERSION: string;
@@ -386,6 +416,7 @@ declare module '$env/dynamic/private' {
 		GIT_EDITOR: string;
 		REPLIT_NIX_CHANNEL: string;
 		NIX_CFLAGS_COMPILE: string;
+		UV_PYTHON_PREFERENCE: string;
 		PGDATABASE: string;
 		patches: string;
 		PROMPT_DIRTRIM: string;
@@ -409,6 +440,7 @@ declare module '$env/dynamic/private' {
 		XDG_DATA_DIRS: string;
 		REPL_IDENTITY_KEY: string;
 		REPLIT_HELIUM_ENABLED: string;
+		POETRY_DOWNLOAD_WITH_CURL: string;
 		OBJDUMP: string;
 		npm_config_noproxy: string;
 		PATH: string;
@@ -416,6 +448,7 @@ declare module '$env/dynamic/private' {
 		npm_config_node_gyp: string;
 		DOCKER_CONFIG: string;
 		CC: string;
+		PYTHONUSERBASE: string;
 		NIX_CC: string;
 		__ETC_PROFILE_SOURCED: string;
 		depsBuildTargetPropagated: string;
@@ -424,6 +457,9 @@ declare module '$env/dynamic/private' {
 		GLIBC_TUNABLES: string;
 		NIX_CC_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu: string;
 		npm_config_registry: string;
+		UV_PYTHON_DOWNLOADS: string;
+		POETRY_USE_USER_SITE: string;
+		UV_PROJECT_ENVIRONMENT: string;
 		REPL_PUBKEYS: string;
 		CONFIG_SHELL: string;
 		__structuredAttrs: string;
