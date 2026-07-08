@@ -130,7 +130,7 @@
 
                         <div class="flex space-x-5 my-4">
                                 <div class="shrink-0">
-                                        <UserAvatar name={name} className="size-16" />
+                                        <UserAvatar name={$user?.name ?? name} className="size-16" />
                                 </div>
 
                                 <div class="flex flex-1 flex-col">
