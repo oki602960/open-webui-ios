@@ -227,7 +227,7 @@
                                                                         type="button"
                                                                         aria-label="Dodaj"
                                                                         on:click|stopPropagation={() => { dropdownOpen = !dropdownOpen; }}
-                                                                        class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                                                                        class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                                                                 >
                                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon" viewBox="0 0 20 20"><g><path d="M9.335 16.5v-5.835H3.5a.665.665 0 1 1 0-1.33h5.835V3.5a.665.665 0 0 1 1.33 0v5.835H16.5l.134.014a.665.665 0 0 1 0 1.302l-.134.014h-5.835V16.5a.665.665 0 1 1-1.33 0"/></g></svg>
                                                                 </button>
@@ -281,7 +281,7 @@
                                                                 type="button"
                                                                 aria-label="Dodaj"
                                                                 on:click|stopPropagation={() => { drawerOpen = true; }}
-                                                                class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                                                                class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                                                                 style="grid-area: plus;"
                                                         >
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon" viewBox="0 0 20 20"><g><path d="M9.335 16.5v-5.835H3.5a.665.665 0 1 1 0-1.33h5.835V3.5a.665.665 0 0 1 1.33 0v5.835H16.5l.134.014a.665.665 0 0 1 0 1.302l-.134.014h-5.835V16.5a.665.665 0 1 1-1.33 0"/></g></svg>
