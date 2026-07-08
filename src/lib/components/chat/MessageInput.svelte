@@ -229,7 +229,7 @@
                                                                         on:click|stopPropagation={() => { dropdownOpen = !dropdownOpen; }}
                                                                         class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                                                                 >
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon"><use href="/cdn/assets/sprites-core-abcd667f.svg#6be74c" fill="currentColor"></use></svg>
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon"><use href="/cdn/assets/sprites-core-abcd667f.svg" fill="currentColor"></use></svg>
                                                                 </button>
 
                                                                 {#if dropdownOpen}
@@ -284,7 +284,7 @@
                                                                 class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-black dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                                                                 style="grid-area: plus;"
                                                         >
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon"><use href="/cdn/assets/sprites-core-abcd667f.svg#6be74c" fill="currentColor"></use></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-label="" class="-ms-0.5 icon"><use href="/cdn/assets/sprites-core-abcd667f.svg" fill="currentColor"></use></svg>
                                                         </button>
                                                 {/if}
 
@@ -313,9 +313,9 @@
                                                         style="grid-area: submit;"
                                                 >
                                                         {#if responsePending}
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" class="icon"><use href="/cdn/assets/sprites-core-abcd667f.svg#bbf3a9" fill="currentColor"></use></svg>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" class="icon"><use href="/cdn/assets/sprites-core-abcd667f.svg" fill="currentColor"></use></svg>
                                                         {:else}
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" class="icon"><use href="/cdn/assets/sprites-core-abcd667f.svg#01bab7" fill="currentColor"></use></svg>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" class="icon"><use href="/cdn/assets/sprites-core-abcd667f.svg" fill="currentColor"></use></svg>
                                                         {/if}
                                                 </button>
                                         </div>
