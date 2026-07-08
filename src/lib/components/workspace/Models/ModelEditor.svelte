@@ -491,56 +491,7 @@
                                         <div class="flex flex-row gap-4 md:gap-6 w-full">
                                                 <div class="self-start flex justify-center my-2 shrink-0">
                                                         <div class="self-center">
-                                                                <button
-                                                                        class="rounded-2xl flex shrink-0 items-center {info.meta.profile_image_url !==
-                                                                        `${WEBUI_BASE_URL}/static/favicon.png`
-                                                                                ? 'bg-transparent'
-                                                                                : 'bg-white'} shadow-xl group relative"
-                                                                        type="button"
-                                                                        aria-label={$i18n.t('Upload profile image')}
-                                                                        on:click={() => {
-                                                                                filesInputElement.click();
-                                                                        }}
-                                                                >
-                                                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="size-16 md:size-24 text-black dark:text-white"><path d="M12.5 3.444a1 1 0 0 0-1 0l-6.253 3.61 6.768 3.807 6.955-3.682-6.47-3.735Zm7.16 5.632L13 12.602v7.666l6.16-3.556a1 1 0 0 0 .5-.867V9.076ZM11 20.268v-7.683L4.34 8.839v7.006a1 1 0 0 0 .5.867L11 20.268Zm-.5-18.557a3 3 0 0 1 3 0l6.66 3.846a3 3 0 0 1 1.5 2.598v7.69a3 3 0 0 1-1.5 2.598L13.5 22.29a3 3 0 0 1-3 0l-6.66-3.846a3 3 0 0 1-1.5-2.598v-7.69a3 3 0 0 1 1.5-2.598L10.5 1.71Z" fill="currentColor"/></svg>
-
-                                                                        <div class="absolute bottom-0 right-0 z-10">
-                                                                                <div class="m-1.5">
-                                                                                        <div
-                                                                                                class="shadow-xl p-1 rounded-full border-2 border-white bg-gray-800 text-white group-hover:bg-gray-600 transition dark:border-black dark:bg-white dark:group-hover:bg-gray-200 dark:text-black"
-                                                                                        >
-                                                                                                <svg
-                                                                                                        xmlns="http://www.w3.org/2000/svg"
-                                                                                                        viewBox="0 0 16 16"
-                                                                                                        fill="currentColor"
-                                                                                                        class="size-5"
-                                                                                                >
-                                                                                                        <path
-                                                                                                                fill-rule="evenodd"
-                                                                                                                d="M2 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4Zm10.5 5.707a.5.5 0 0 0-.146-.353l-1-1a.5.5 0 0 0-.708 0L9.354 9.646a.5.5 0 0 1-.708 0L6.354 7.354a.5.5 0 0 0-.708 0l-2 2a.5.5 0 0 0-.146.353V12a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V9.707ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"
-                                                                                                                clip-rule="evenodd"
-                                                                                                        />
-                                                                                                </svg>
-                                                                                        </div>
-                                                                                </div>
-                                                                        </div>
-
-                                                                        <div
-                                                                                class="absolute top-0 bottom-0 left-0 right-0 bg-white dark:bg-black rounded-lg opacity-0 group-hover:opacity-20 transition"
-                                                                        ></div>
-                                                                </button>
-
-                                                                <div class="flex w-full mt-1 justify-end">
-                                                                        <button
-                                                                                class="px-2 py-1 text-gray-500 rounded-lg text-xs"
-                                                                                on:click={() => {
-                                                                                        info.meta.profile_image_url = `${WEBUI_BASE_URL}/static/favicon.png`;
-                                                                                }}
-                                                                                type="button"
-                                                                        >
-                                                                                {$i18n.t('Reset Image')}</button
-                                                                        >
-                                                                </div>
+                                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="size-16 md:size-24 text-black dark:text-white"><path d="M12.5 3.444a1 1 0 0 0-1 0l-6.253 3.61 6.768 3.807 6.955-3.682-6.47-3.735Zm7.16 5.632L13 12.602v7.666l6.16-3.556a1 1 0 0 0 .5-.867V9.076ZM11 20.268v-7.683L4.34 8.839v7.006a1 1 0 0 0 .5.867L11 20.268Zm-.5-18.557a3 3 0 0 1 3 0l6.66 3.846a3 3 0 0 1 1.5 2.598v7.69a3 3 0 0 1-1.5 2.598L13.5 22.29a3 3 0 0 1-3 0l-6.66-3.846a3 3 0 0 1-1.5-2.598v-7.69a3 3 0 0 1 1.5-2.598L10.5 1.71Z" fill="currentColor"/></svg>
                                                         </div>
                                                 </div>
 
