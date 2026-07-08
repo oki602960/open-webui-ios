@@ -77,11 +77,13 @@ declare module '$env/static/private' {
 	export const NPM_CONFIG_REGISTRY: string;
 	export const npm_config_globalconfig: string;
 	export const EDITOR: string;
+	export const REPLIT_USER: string;
 	export const phases: string;
 	export const PWD: string;
 	export const SOURCE_DATE_EPOCH: string;
 	export const NIX_ENFORCE_NO_NATIVE: string;
 	export const REPLIT_DB_URL: string;
+	export const REPLIT_SESSION: string;
 	export const NIX_PATH: string;
 	export const npm_config_init_module: string;
 	export const REPLIT_EXPO_DEV_DOMAIN: string;
@@ -159,6 +161,7 @@ declare module '$env/static/private' {
 	export const UV_PYTHON_PREFERENCE: string;
 	export const PGDATABASE: string;
 	export const patches: string;
+	export const REPLIT_USERID: string;
 	export const PROMPT_DIRTRIM: string;
 	export const REPL_IN_MICROVM: string;
 	export const LIBGL_DRIVERS_PATH: string;
@@ -337,11 +340,13 @@ declare module '$env/dynamic/private' {
 		NPM_CONFIG_REGISTRY: string;
 		npm_config_globalconfig: string;
 		EDITOR: string;
+		REPLIT_USER: string;
 		phases: string;
 		PWD: string;
 		SOURCE_DATE_EPOCH: string;
 		NIX_ENFORCE_NO_NATIVE: string;
 		REPLIT_DB_URL: string;
+		REPLIT_SESSION: string;
 		NIX_PATH: string;
 		npm_config_init_module: string;
 		REPLIT_EXPO_DEV_DOMAIN: string;
@@ -419,6 +424,7 @@ declare module '$env/dynamic/private' {
 		UV_PYTHON_PREFERENCE: string;
 		PGDATABASE: string;
 		patches: string;
+		REPLIT_USERID: string;
 		PROMPT_DIRTRIM: string;
 		REPL_IN_MICROVM: string;
 		LIBGL_DRIVERS_PATH: string;

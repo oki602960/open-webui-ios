@@ -383,9 +383,7 @@
                         />
                 {:else if selectedTab === 'connections'}
                         <Connections
-                                on:save={() => {
-                                        toast.success($i18n.t('Settings saved successfully!'));
-                                }}
+                                on:save={() => {}}
                         />
                 {:else if selectedTab === 'models'}
                         <Models />

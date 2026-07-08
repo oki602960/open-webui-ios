@@ -80,7 +80,6 @@
                         });
 
                         if (res) {
-                                toast.success($i18n.t('OpenAI API settings updated'));
                                 await models.set(await getModels());
                         }
                 }
@@ -100,7 +99,6 @@
                         });
 
                         if (res) {
-                                toast.success($i18n.t('Ollama API settings updated'));
                                 await models.set(await getModels());
                         }
                 }
@@ -112,7 +110,6 @@
                 });
 
                 if (res) {
-                        toast.success($i18n.t('Connections settings updated'));
                         await models.set(await getModels());
                         await config.set(await getBackendConfig());
                 }
