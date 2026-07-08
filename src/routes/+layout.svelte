@@ -1229,6 +1229,6 @@
         <SyncStatsModal bind:show={showSyncStatsModal} eventData={syncStatsEventData} />
 {/if}
 
-<Toaster richColors position="top-right" />
+<Toaster position="top-right" />
 
 
