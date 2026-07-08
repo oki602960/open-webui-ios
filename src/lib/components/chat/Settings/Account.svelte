@@ -8,14 +8,10 @@
 
         import UpdatePassword from './Account/UpdatePassword.svelte';
         import UserAvatar from '$lib/components/common/UserAvatar.svelte';
-        import { getGravatarUrl } from '$lib/apis/utils';
-        import { generateInitialsImage, canvasPixelTest } from '$lib/utils';
         import { copyToClipboard } from '$lib/utils';
         import Plus from '$lib/components/icons/Plus.svelte';
         import Tooltip from '$lib/components/common/Tooltip.svelte';
         import SensitiveInput from '$lib/components/common/SensitiveInput.svelte';
-        import Textarea from '$lib/components/common/Textarea.svelte';
-        import User from '$lib/components/icons/User.svelte';
 
         const i18n = getContext('i18n');
 
@@ -25,12 +21,6 @@
         let loaded = false;
 
         let name = $user?.name ?? '';
-        let bio = '';
-
-        let _gender = '';
-        let gender = '';
-        let dateOfBirth = '';
-
         let webhookUrl = '';
         let showAPIKeys = false;
 
@@ -51,10 +41,7 @@
                 }
 
                 const updatedUser = await updateUserProfile(localStorage.token, {
-                        name: name,
-                        bio: bio ? bio : null,
-                        gender: gender ? gender : null,
-                        date_of_birth: dateOfBirth ? dateOfBirth : null
+                        name: name
                 }).catch((error) => {
                         toast.error(`${error}`);
                 });
@@ -89,12 +76,6 @@
 
                 if (user) {
                         name = user?.name ?? '';
-                        bio = user?.bio ?? '';
-
-                        _gender = user?.gender ?? '';
-                        gender = _gender;
-
-                        dateOfBirth = user?.date_of_birth ?? '';
                 }
 
                 webhookUrl = $settings?.notifications?.webhook_url ?? '';
@@ -150,54 +131,19 @@
                                                         </div>
                                                 </div>
 
+                                                <hr class="border-gray-100 dark:border-gray-800 my-2" />
+
                                                 <div class="flex flex-col w-full mt-2">
-                                                        <div class=" mb-1 text-xs font-medium">{$i18n.t('Gender')}</div>
+                                                        <div class=" mb-1 text-xs font-medium">{$i18n.t('Email')}</div>
 
                                                         <div class="flex-1">
-                                                                <select
+                                                                <input
                                                                         class="w-full text-sm dark:text-gray-300 bg-transparent outline-hidden"
-                                                                        bind:value={_gender}
-                                                                        aria-label={$i18n.t('Gender')}
-                                                                        on:change={(e) => {
-                                                                                console.log(_gender);
-
-                                                                                if (_gender === 'custom') {
-                                                                                        // Handle custom gender input
-                                                                                        gender = '';
-                                                                                } else {
-                                                                                        gender = _gender;
-                                                                                }
-                                                                        }}
-                                                                >
-                                                                        <option value="" selected>{$i18n.t('Prefer not to say')}</option>
-                                                                        <option value="male">{$i18n.t('Male')}</option>
-                                                                        <option value="female">{$i18n.t('Female')}</option>
-                                                                        <option value="custom">{$i18n.t('Custom')}</option>
-                                                                </select>
-                                                        </div>
-
-                                                        {#if _gender === 'custom'}
-                                                                <input
-                                                                        class="w-full text-sm dark:text-gray-300 bg-transparent outline-hidden mt-1"
-                                                                        type="text"
-                                                                        required
-                                                                        aria-label={$i18n.t('Custom Gender')}
-                                                                        placeholder={$i18n.t('Enter your gender')}
-                                                                        bind:value={gender}
-                                                                />
-                                                        {/if}
-                                                </div>
-
-                                                <div class="flex flex-col w-full mt-2">
-                                                        <div class=" mb-1 text-xs font-medium">{$i18n.t('Birth Date')}</div>
-
-                                                        <div class="flex-1">
-                                                                <input
-                                                                        class="w-full text-sm dark:text-gray-300 dark:placeholder:text-gray-300 bg-transparent outline-hidden"
-                                                                        type="date"
-                                                                        aria-label={$i18n.t('Birth Date')}
-                                                                        bind:value={dateOfBirth}
-                                                                        required
+                                                                        type="email"
+                                                                        value={$user?.email ?? ''}
+                                                                        aria-label={$i18n.t('Email')}
+                                                                        readonly
+                                                                        disabled
                                                                 />
                                                         </div>
                                                 </div>
