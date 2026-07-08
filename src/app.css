@@ -863,9 +863,9 @@ body {
         padding-bottom: 2rem; /* space for the bottom toolbar */
 }
 
-/* ─── Toast — dopasowany do stylu Open WebUI (jak NotificationToast) ─── */
+/* ─── Toast — ukryty ─── */
 [data-sonner-toaster] {
-        --width: 380px;
+        display: none !important;
 }
 
 /*
