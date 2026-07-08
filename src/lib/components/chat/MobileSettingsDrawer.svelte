@@ -27,7 +27,6 @@
 	import Personalization from './Settings/Personalization.svelte';
 	import Connections from './Settings/Connections.svelte';
 	import Integrations from './Settings/Integrations.svelte';
-	import Applications from './Settings/Applications.svelte';
 
 	import GeneralSettingsIcon from '../icons/GeneralSettingsIcon.svelte';
 	import InterfaceIcon from '../icons/InterfaceIcon.svelte';
@@ -156,8 +155,7 @@
 		},
 		{ id: 'personalization', title: $i18n.t('Personalization'), icon: Face, visible: true },
 		{ id: 'data_controls', title: $i18n.t('Data Controls'), icon: DataControlsIcon, visible: true },
-		{ id: 'account', title: $i18n.t('Account'), icon: AccountIcon, visible: true },
-		{ id: 'applications', title: $i18n.t('Applications'), icon: Apps, visible: true }
+		{ id: 'account', title: $i18n.t('Account'), icon: AccountIcon, visible: true }
 	].filter((s) => s.visible) as Section[];
 
 	const Chevron = () => `
@@ -450,14 +448,7 @@
 								<DataControls {saveSettings} />
 							{:else if selectedTab === 'account'}
 								<Account {saveSettings} saveHandler={onSaved} />
-							{:else if selectedTab === 'applications'}
-								<Applications
-									saveSettings={async (updated) => {
-										await saveSettings(updated);
-										onSaved();
-									}}
-								/>
-							{/if}
+									{/if}
 						</div>
 					</div>
 				</div>

@@ -151,20 +151,6 @@
                                                 </div>
 
                                                 <div class="flex flex-col w-full mt-2">
-                                                        <div class=" mb-1 text-xs font-medium">{$i18n.t('Bio')}</div>
-
-                                                        <div class="flex-1">
-                                                                <Textarea
-                                                                        className="w-full text-sm dark:text-gray-300 bg-transparent outline-hidden"
-                                                                        minSize={60}
-                                                                        bind:value={bio}
-                                                                        ariaLabel={$i18n.t('Bio')}
-                                                                        placeholder={$i18n.t('Share your background and interests')}
-                                                                />
-                                                        </div>
-                                                </div>
-
-                                                <div class="flex flex-col w-full mt-2">
                                                         <div class=" mb-1 text-xs font-medium">{$i18n.t('Gender')}</div>
 
                                                         <div class="flex-1">
