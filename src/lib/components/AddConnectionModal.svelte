@@ -340,27 +340,27 @@
                                                                 </div>
                                                         </div>
 
-                                                        <div class="flex items-end gap-0.5 self-end -mb-1">
+                                                        <div class="flex items-center gap-1 self-end -mb-0.5">
                                                                 {#if verifyStatus === 'success'}
-                                                                        <span class="text-green-500">
-                                                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"/></svg>
+                                                                        <span class="text-green-500 flex items-center">
+                                                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"/></svg>
                                                                         </span>
                                                                 {:else if verifyStatus === 'error'}
-                                                                        <span class="text-red-500">
-                                                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8.29289 8.29289C8.68342 7.90237 9.31658 7.90237 9.70711 8.29289L12 10.5858L14.2929 8.29289C14.6834 7.90237 15.3166 7.90237 15.7071 8.29289C16.0976 8.68342 16.0976 9.31658 15.7071 9.70711L13.4142 12L15.7071 14.2929C16.0976 14.6834 16.0976 15.3166 15.7071 15.7071C15.3166 16.0976 14.6834 16.0976 14.2929 15.7071L12 13.4142L9.70711 15.7071C9.31658 16.0976 8.68342 16.0976 8.29289 15.7071C7.90237 15.3166 7.90237 14.6834 8.29289 14.2929L10.5858 12L8.29289 9.70711C7.90237 9.31658 7.90237 8.68342 8.29289 8.29289Z" fill="currentColor"/><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" fill="currentColor"/></svg>
+                                                                        <span class="text-red-500 flex items-center">
+                                                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8.29289 8.29289C8.68342 7.90237 9.31658 7.90237 9.70711 8.29289L12 10.5858L14.2929 8.29289C14.6834 7.90237 15.3166 7.90237 15.7071 8.29289C16.0976 8.68342 16.0976 9.31658 15.7071 9.70711L13.4142 12L15.7071 14.2929C16.0976 14.6834 16.0976 15.3166 15.7071 15.7071C15.3166 16.0976 14.6834 16.0976 14.2929 15.7071L12 13.4142L9.70711 15.7071C9.31658 16.0976 8.68342 16.0976 8.29289 15.7071C7.90237 15.3166 7.90237 14.6834 8.29289 14.2929L10.5858 12L8.29289 9.70711C7.90237 9.31658 7.90237 8.68342 8.29289 8.29289Z" fill="currentColor"/><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" fill="currentColor"/></svg>
                                                                         </span>
                                                                 {/if}
 
                                                                 <Tooltip content={$i18n.t('Verify Connection')}>
                                                                         <button
-                                                                                class="self-center p-1 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-850 rounded-lg transition"
+                                                                                class="flex items-center p-1 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-850 rounded-lg transition"
                                                                                 on:click={() => {
                                                                                         verifyHandler();
                                                                                 }}
                                                                                 type="button"
                                                                                 aria-label={$i18n.t('Verify Connection')}
                                                                         >
-                                                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" fill="currentColor"/><path d="M12 9C11.6227 9 11.2926 9.2086 11.1215 9.52152C10.8564 10.0061 10.2488 10.184 9.76426 9.91899C9.27972 9.65396 9.10177 9.04632 9.36679 8.56178C9.87463 7.63331 10.8626 7 12 7C13.5147 7 14.5669 8.00643 14.8664 9.189C15.1676 10.3779 14.7101 11.763 13.3416 12.4472C13.1323 12.5519 13 12.7659 13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.0084 11.5603 11.1018 12.4472 10.6584C12.902 10.431 13.0188 10.0397 12.9277 9.6801C12.835 9.31417 12.5283 9 12 9Z" fill="currentColor"/><path d="M13.1004 16C13.1004 16.6075 12.6079 17.1 12.0004 17.1C11.3929 17.1 10.9004 16.6075 10.9004 16C10.9004 15.3925 11.3929 14.9 12.0004 14.9C12.6079 14.9 13.1004 15.3925 13.1004 16Z" fill="currentColor"/></svg>
+                                                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" fill="currentColor"/><path d="M12 9C11.6227 9 11.2926 9.2086 11.1215 9.52152C10.8564 10.0061 10.2488 10.184 9.76426 9.91899C9.27972 9.65396 9.10177 9.04632 9.36679 8.56178C9.87463 7.63331 10.8626 7 12 7C13.5147 7 14.5669 8.00643 14.8664 9.189C15.1676 10.3779 14.7101 11.763 13.3416 12.4472C13.1323 12.5519 13 12.7659 13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.0084 11.5603 11.1018 12.4472 10.6584C12.902 10.431 13.0188 10.0397 12.9277 9.6801C12.835 9.31417 12.5283 9 12 9Z" fill="currentColor"/><path d="M13.1004 16C13.1004 16.6075 12.6079 17.1 12.0004 17.1C11.3929 17.1 10.9004 16.6075 10.9004 16C10.9004 15.3925 11.3929 14.9 12.0004 14.9C12.6079 14.9 13.1004 15.3925 13.1004 16Z" fill="currentColor"/></svg>
                                                                         </button>
                                                                 </Tooltip>
                                                         </div>
@@ -471,33 +471,6 @@
                                                         </div>
                                                 {/if}
 
-                                                <div class="flex gap-2 mt-2">
-                                                        <div class="flex flex-col w-full">
-                                                                <label
-                                                                        for="prefix-id-input"
-                                                                        class={`mb-0.5 text-xs text-gray-500
-                                                                ${($settings?.highContrastMode ?? false) ? 'text-gray-800 dark:text-gray-100' : ''}`}
-                                                                        >{$i18n.t('Prefix ID')}</label
-                                                                >
-
-                                                                <div class="flex-1">
-                                                                        <Tooltip
-                                                                                content={$i18n.t(
-                                                                                        'Prefix ID is used to avoid conflicts with other connections by adding a prefix to the model IDs - leave empty to disable'
-                                                                                )}
-                                                                        >
-                                                                                <input
-                                                                                        class={`w-full text-sm bg-transparent ${($settings?.highContrastMode ?? false) ? 'placeholder:text-gray-700 dark:placeholder:text-gray-100' : 'outline-hidden placeholder:text-gray-300 dark:placeholder:text-gray-700'}`}
-                                                                                        type="text"
-                                                                                        id="prefix-id-input"
-                                                                                        bind:value={prefixId}
-                                                                                        placeholder={$i18n.t('Prefix ID')}
-                                                                                        autocomplete="off"
-                                                                                />
-                                                                        </Tooltip>
-                                                                </div>
-                                                        </div>
-                                                </div>
 
                                                 {#if !ollama && !direct}
                                                         <div class="flex flex-row justify-between items-center w-full mt-2">
@@ -665,34 +638,6 @@
                                                                 >
                                                                         <Plus className="size-3.5" strokeWidth="2" />
                                                                 </button>
-                                                        </div>
-                                                </div>
-                                        </div>
-
-                                        <div class="flex gap-2 mt-2">
-                                                <div class="flex flex-col w-full">
-                                                        <div
-                                                                class={`mb-0.5 text-xs text-gray-500
-                                                                ${($settings?.highContrastMode ?? false) ? 'text-gray-800 dark:text-gray-100' : ''}`}
-                                                        >
-                                                                {$i18n.t('Tags')}
-                                                        </div>
-
-                                                        <div class="flex-1 mt-0.5">
-                                                                <Tags
-                                                                        bind:tags
-                                                                        on:add={(e) => {
-                                                                                tags = [
-                                                                                        ...tags,
-                                                                                        {
-                                                                                                name: e.detail
-                                                                                        }
-                                                                                ];
-                                                                        }}
-                                                                        on:delete={(e) => {
-                                                                                tags = tags.filter((tag) => tag.name !== e.detail);
-                                                                        }}
-                                                                />
                                                         </div>
                                                 </div>
                                         </div>
