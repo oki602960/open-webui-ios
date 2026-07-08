@@ -1,5 +1,5 @@
 <script lang="ts">
-        import { onMount, createEventDispatcher } from 'svelte';
+        import { onMount, createEventDispatcher, tick } from 'svelte';
         import { fly } from 'svelte/transition';
         import AddFilesPlaceholder from '../AddFilesPlaceholder.svelte';
 
@@ -105,9 +105,14 @@
         };
 
         let _rafId: number;
-        const adjustHeight = () => {
+        const adjustHeight = async () => {
                 if (!textareaEl) return;
                 cancelAnimationFrame(_rafId);
+                const nextMultiline = prompt.includes('\n');
+                if (nextMultiline !== isMultiline) {
+                        isMultiline = nextMultiline;
+                        await tick();
+                }
                 textareaEl.style.transition = 'none';
                 textareaEl.style.overflow = 'hidden';
                 textareaEl.style.height = 'auto';
@@ -115,7 +120,7 @@
                 const next = Math.min(scrollH, 240);
                 textareaEl.style.height = `${next}px`;
                 textareaEl.style.overflow = scrollH > 240 ? 'auto' : 'hidden';
-                isMultiline = scrollH > 44 || prompt.includes('\n');
+                isMultiline = scrollH > 44 || nextMultiline;
         };
 
         $: if (prompt !== undefined) {
