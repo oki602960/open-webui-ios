@@ -138,7 +138,11 @@ import UserAvatar from '$lib/components/common/UserAvatar.svelte';
                                                 <div class="font-medium line-clamp-1 pr-2">
                                                         {$user.name}
                                                 </div>
-
+                                                {#if $user?.email}
+                                                        <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1 pr-2">
+                                                                {$user.email}
+                                                        </div>
+                                                {/if}
                                         </div>
                                 </div>
 
