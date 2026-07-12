@@ -222,19 +222,18 @@
 			</button>
 		</div>
 
-		<!-- Profile (only on main list) -->
-		{#if $user && !selectedTab}
-			<div class="flex flex-col items-center pt-3 pb-5 flex-shrink-0">
-				<UserAvatar name={userName} className="w-[76px] h-[76px]" />
-				<span class="mt-2.5 text-[17px] font-semibold text-gray-900 dark:text-white">{userName}</span>
-			</div>
-		{/if}
-
 		<!-- Main Content -->
 		<div class="flex-1 overflow-y-auto touch-auto" style="-webkit-overflow-scrolling: touch;">
 			{#if !selectedTab}
 				<!-- Main settings list -->
 				<div class="px-4 pt-1 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+				<!-- Profile (only on main list) -->
+				{#if $user}
+					<div class="flex flex-col items-center pt-3 pb-5">
+						<UserAvatar name={userName} className="w-[76px] h-[76px]" />
+						<span class="mt-2.5 text-[17px] font-semibold text-gray-900 dark:text-white">{userName}</span>
+					</div>
+				{/if}
 					<p class="text-[13px] text-[#6b6b6b] dark:text-[#8e8e93] px-4 mb-2 mt-1">
 						{$i18n.t('Settings')}
 					</p>
