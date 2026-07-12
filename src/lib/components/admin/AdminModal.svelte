@@ -93,7 +93,7 @@
                         class="tabs w-full md:w-[220px] flex-shrink-0 flex flex-row md:flex-col gap-0.5 py-2 px-2 md:py-4 border-b md:border-b-0 md:border-r border-gray-100 dark:border-zinc-800 overflow-x-auto md:overflow-x-visible md:overflow-y-auto"
                 >
                         <div class="px-3 mb-0 md:mb-4 hidden md:block">
-                                <span class="text-[16px] font-normal text-gray-900 dark:text-white"
+                                <span class="text-[16px] text-gray-900 dark:text-white font-normal"
                                         >{$i18n.t('Admin Panel')}</span
                                 >
                         </div>
@@ -120,7 +120,7 @@
                                                         <div class="opacity-70">
                                                                 <svelte:component this={item.icon} className="w-[18px] h-[18px]" />
                                                         </div>
-                                                        <span class="whitespace-nowrap">{$i18n.t(item.label)}</span>
+                                                        <span class="whitespace-nowrap font-medium">{$i18n.t(item.label)}</span>
                                                 </button>
                                         {/each}
                                 </nav>
