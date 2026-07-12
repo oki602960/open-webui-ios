@@ -1,11 +1,10 @@
 <script lang="ts">
-        import dayjs from 'dayjs';
         import { toast } from 'svelte-sonner';
         import { tick, getContext, onMount } from 'svelte';
 
         import { models, settings } from '$lib/stores';
         import { user as _user } from '$lib/stores';
-        import { copyToClipboard as _copyToClipboard, formatDate } from '$lib/utils';
+        import { copyToClipboard as _copyToClipboard } from '$lib/utils';
         import { WEBUI_API_BASE_URL, WEBUI_BASE_URL } from '$lib/constants';
         import equal from 'fast-deep-equal';
 
@@ -16,10 +15,7 @@
         import Image from '$lib/components/common/Image.svelte';
         import DeleteConfirmDialog from '$lib/components/common/ConfirmDialog.svelte';
 
-        import localizedFormat from 'dayjs/plugin/localizedFormat';
-
         const i18n = getContext('i18n');
-        dayjs.extend(localizedFormat);
 
         export let user;
 
@@ -146,46 +142,7 @@
                                                 {$i18n.t('You')}
                                         {/if}
 
-                                        {#if message.timestamp}
-                                                <div
-                                                        class="self-center text-xs font-medium first-letter:capitalize ml-0.5 translate-y-[1px] {($settings?.highContrastMode ??
-                                                        false)
-                                                                ? 'dark:text-gray-900 text-gray-100'
-                                                                : 'invisible group-hover:visible transition'}"
-                                                >
-                                                        <Tooltip content={dayjs(message.timestamp * 1000).format('LLLL')}>
-                                                                <!-- $i18n.t('Today at {{LOCALIZED_TIME}}') -->
-                                                                <!-- $i18n.t('Yesterday at {{LOCALIZED_TIME}}') -->
-                                                                <!-- $i18n.t('{{LOCALIZED_DATE}} at {{LOCALIZED_TIME}}') -->
-
-                                                                <span class="line-clamp-1"
-                                                                        >{$i18n.t(formatDate(message.timestamp * 1000), {
-                                                                                LOCALIZED_TIME: dayjs(message.timestamp * 1000).format('LT'),
-                                                                                LOCALIZED_DATE: dayjs(message.timestamp * 1000).format('L')
-                                                                        })}</span
-                                                                >
-                                                        </Tooltip>
-                                                </div>
-                                        {/if}
                                 </Name>
-                        </div>
-                {:else if message.timestamp}
-                        <div class="flex justify-end pr-2 text-xs">
-                                <div
-                                        class="text-[0.65rem] font-medium first-letter:capitalize mb-0.5 {($settings?.highContrastMode ??
-                                        false)
-                                                ? 'dark:text-gray-100 text-gray-900'
-                                                : 'invisible group-hover:visible transition text-gray-400'}"
-                                >
-                                        <Tooltip content={dayjs(message.timestamp * 1000).format('LLLL')}>
-                                                <span class="line-clamp-1"
-                                                        >{$i18n.t(formatDate(message.timestamp * 1000), {
-                                                                LOCALIZED_TIME: dayjs(message.timestamp * 1000).format('LT'),
-                                                                LOCALIZED_DATE: dayjs(message.timestamp * 1000).format('L')
-                                                        })}</span
-                                                >
-                                        </Tooltip>
-                                </div>
                         </div>
                 {/if}
 

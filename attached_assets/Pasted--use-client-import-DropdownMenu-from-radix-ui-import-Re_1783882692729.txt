@@ -1,0 +1,348 @@
+"use client"
+
+import { DropdownMenu } from "radix-ui"
+import React, {
+  type ComponentProps,
+  type ComponentType,
+  createContext,
+  type MouseEvent,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
+
+import clsx from "clsx"
+import { useEscCloseStack } from "../../hooks/useEscCloseStack"
+import { useLatestValue } from "../../hooks/useLatestValue"
+import { preventDefaultHandler, toCssVariables } from "../../lib/helpers"
+import { useLinkComponent } from "../AppsSDKUIProvider/internal"
+import { Button } from "../Button"
+import { Check, ChevronRight } from "../Icon"
+import { TransitionGroup } from "../Transition"
+import s from "./Menu.module.css"
+
+type MenuContextValue = {
+  open: boolean
+  setOpen: (next: boolean) => void
+}
+
+const MenuContext = createContext<MenuContextValue | null>(null)
+
+const useMenuContext = () => {
+  const context = useContext(MenuContext)
+  if (!context) throw new Error("Menu components must be wrapped in <Menu />")
+  return context
+}
+
+export type MenuProps = {
+  children: React.ReactNode
+  forceOpen?: boolean
+  onOpen?: () => void
+  onClose?: () => void
+  modal?: boolean
+}
+
+export const Menu = ({ children, forceOpen, onOpen, onClose, modal = false }: MenuProps) => {
+  const [open, setOpen] = useState<boolean>(false)
+  const isOpen = forceOpen ?? open
+  const latestOnOpen = useLatestValue(onOpen)
+  const latestOnClose = useLatestValue(onClose)
+
+  const handleOpenChange = useCallback(
+    (nextState: boolean) => {
+      setOpen(nextState)
+      if (nextState) latestOnOpen.current?.()
+      else latestOnClose.current?.()
+    },
+    [latestOnOpen, latestOnClose],
+  )
+
+  useEscCloseStack(open, () => handleOpenChange(false))
+
+  const store = useMemo<MenuContextValue>(
+    () => ({ open: isOpen, setOpen: handleOpenChange }),
+    [isOpen, handleOpenChange],
+  )
+
+  return (
+    <MenuContext.Provider value={store}>
+      <DropdownMenu.Root open={isOpen} onOpenChange={handleOpenChange} modal={modal}>
+        {children}
+      </DropdownMenu.Root>
+    </MenuContext.Provider>
+  )
+}
+
+// --- Item ---
+export type MenuItemProps = {
+  className?: string
+  children: React.ReactNode
+  onSelect?: DropdownMenu.DropdownMenuItemProps["onSelect"]
+  onClick?: DropdownMenu.DropdownMenuItemProps["onClick"]
+  disabled?: boolean
+}
+
+const Item = ({ className, children, disabled, onSelect, onClick }: MenuItemProps) => {
+  const { open } = useMenuContext()
+  const handlePreventAfterClose = (evt: React.PointerEvent<HTMLDivElement>) => {
+    if (!open) evt.preventDefault()
+  }
+  if (onSelect) {
+    return (
+      <DropdownMenu.Item
+        className={clsx(s.MenuItem, className)}
+        onSelect={onSelect}
+        onClick={onClick}
+        disabled={disabled}
+        onPointerMove={handlePreventAfterClose}
+        onPointerLeave={handlePreventAfterClose}
+      >
+        <div className={s.PressableInner}>{children}</div>
+      </DropdownMenu.Item>
+    )
+  }
+  return <div className={clsx(s.MenuItemContent, className)}>{children}</div>
+}
+
+// --- ItemActions / ItemAction ---
+const ItemActions = ({ className, children }: { className?: string; children: ReactNode }) => (
+  <div className={clsx(s.ItemActions, className)}>{children}</div>
+)
+
+const ItemAction = ({ children, onClick }: { children: ReactNode; onClick: (evt: MouseEvent) => void }) => {
+  const { setOpen } = useMenuContext()
+  return (
+    <Button
+      className="rounded-sm"
+      color="secondary"
+      size="xs"
+      uniform
+      iconSize="sm"
+      variant="ghost"
+      onClick={(evt) => { evt.stopPropagation(); setOpen(false); onClick(evt) }}
+    >
+      {children}
+    </Button>
+  )
+}
+
+// --- Link ---
+type MenuLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children"> & {
+  children: React.ReactNode
+  disabled?: boolean
+}
+
+type MenuLink = <T extends ComponentType<any> | "a" = AppsSDKUI.LinkComponent>(
+  props: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> &
+    MenuLinkProps & { as?: T } & ComponentProps<T>,
+) => ReactNode
+
+const Link = ((props: MenuLinkProps & { href?: string; to?: string; as?: AppsSDKUI.LinkComponent }) => {
+  const { className, children, href, to, disabled, as: OverrideComponent, ...restProps } = props
+  const { open } = useMenuContext()
+  const propPath = href || to
+  const isExternal = propPath ? /^https?:\/\//.test(propPath) : true
+  const DefaultComponent = useLinkComponent()
+  const Component = OverrideComponent || (isExternal ? "a" : DefaultComponent)
+  const handlePreventAfterClose = (evt: React.PointerEvent<HTMLDivElement>) => {
+    if (!open) evt.preventDefault()
+  }
+  const linkProps = isExternal
+    ? { target: "_blank", rel: "noopener noreferrer", href: href ?? to }
+    : { href, to }
+  return (
+    <DropdownMenu.Item asChild className={clsx(s.MenuItem, className)} disabled={disabled}
+      onPointerMove={isExternal ? undefined : handlePreventAfterClose}
+      onPointerLeave={isExternal ? undefined : handlePreventAfterClose}
+    >
+      <Component {...linkProps} {...restProps}>
+        <span className={s.PressableInner}>{children}</span>
+      </Component>
+    </DropdownMenu.Item>
+  )
+}) as MenuLink
+
+// --- Separator ---
+const Separator = ({ className }: { className?: string }) => (
+  <DropdownMenu.Separator className={clsx(s.Separator, className)} role="separator" />
+)
+
+// --- Content ---
+export type MenuContentProps = {
+  children: React.ReactNode
+  side?: DropdownMenu.DropdownMenuContentProps["side"]
+  sideOffset?: DropdownMenu.DropdownMenuContentProps["sideOffset"]
+  align?: DropdownMenu.DropdownMenuContentProps["align"]
+  alignOffset?: DropdownMenu.DropdownMenuContentProps["alignOffset"]
+  width?: number | "auto"
+  minWidth?: number | "auto"
+  maxHeight?: number
+}
+
+const Content = ({ children, side, sideOffset = 5, align, alignOffset, width, minWidth, maxHeight }: MenuContentProps) => {
+  const { open } = useMenuContext()
+  return (
+    <DropdownMenu.Portal forceMount>
+      <TransitionGroup className={s.Menu} enterDuration={350} exitDuration={200} disableAnimations>
+        {open && (
+          <DropdownMenu.Content key="dropdown" forceMount className={s.MenuList}
+            side={side} sideOffset={sideOffset} align={align}
+            alignOffset={alignOffset ?? (align === "center" ? 0 : -5)}
+            avoidCollisions collisionPadding={{ bottom: 30, top: 30, left: 12, right: 12 }}
+            onEscapeKeyDown={preventDefaultHandler}
+            style={toCssVariables({ "menu-width": width, "menu-min-width": minWidth, "menu-max-height": maxHeight })}
+          >
+            {children}
+          </DropdownMenu.Content>
+        )}
+      </TransitionGroup>
+    </DropdownMenu.Portal>
+  )
+}
+
+// --- Trigger ---
+const Trigger = ({ children, disabled }: DropdownMenu.DropdownMenuTriggerProps) => (
+  <DropdownMenu.Trigger asChild disabled={disabled}>{children}</DropdownMenu.Trigger>
+)
+
+// --- Sub / SubTrigger / SubContent ---
+type SubmenuContextValue = { open: boolean; setOpen: (next: boolean) => void; triggerRef: React.RefObject<HTMLDivElement | null> }
+const SubmenuContext = createContext<SubmenuContextValue | null>(null)
+const useSubmenuContext = () => {
+  const context = useContext(SubmenuContext)
+  if (!context) throw new Error("Submenu components must be wrapped in <Sub />")
+  return context
+}
+
+export type SubmenuProps = { children: React.ReactNode; forceOpen?: boolean; onOpen?: () => void; onClose?: () => void }
+
+const Sub = ({ children, forceOpen, onOpen, onClose }: SubmenuProps) => {
+  const [open, setOpen] = useState<boolean>(false)
+  const triggerRef = useRef<HTMLDivElement>(null)
+  const isOpen = forceOpen ?? open
+  const latestOnOpen = useLatestValue(onOpen)
+  const latestOnClose = useLatestValue(onClose)
+  const handleOpenChange = useCallback(
+    (nextState: boolean) => {
+      setOpen(nextState)
+      if (nextState) latestOnOpen.current?.()
+      else latestOnClose.current?.()
+    },
+    [latestOnOpen, latestOnClose],
+  )
+  useEscCloseStack(open, () => { handleOpenChange(false); triggerRef.current?.focus() })
+  const store = useMemo<SubmenuContextValue>(
+    () => ({ open: isOpen, setOpen: handleOpenChange, triggerRef }),
+    [isOpen, handleOpenChange],
+  )
+  return (
+    <SubmenuContext.Provider value={store}>
+      <DropdownMenu.Sub open={isOpen} onOpenChange={handleOpenChange}>{children}</DropdownMenu.Sub>
+    </SubmenuContext.Provider>
+  )
+}
+
+const SubTrigger = ({ className, children, disabled }: { className?: string; children: ReactNode; disabled?: boolean }) => {
+  const { open } = useMenuContext()
+  const { triggerRef } = useSubmenuContext()
+  const handlePreventAfterClose = (evt: React.PointerEvent<HTMLDivElement>) => {
+    if (!open) evt.preventDefault()
+  }
+  return (
+    <DropdownMenu.SubTrigger ref={triggerRef} className={clsx(s.MenuItem, s.SubMenuItem, className)}
+      disabled={disabled} onPointerMove={handlePreventAfterClose} onPointerLeave={handlePreventAfterClose}
+    >
+      <div className={s.PressableInner}>{children}<ChevronRight width="16" height="16" className={s.SubTriggerIcon} /></div>
+    </DropdownMenu.SubTrigger>
+  )
+}
+
+type SubContentProps = { children: ReactNode; sideOffset?: number; alignOffset?: number; width?: number | "auto"; minWidth?: number | "auto"; maxHeight?: number }
+
+const SubContent = ({ children, sideOffset = 4, alignOffset = -6, width = "auto", minWidth = "auto", maxHeight }: SubContentProps) => {
+  const { open } = useSubmenuContext()
+  return (
+    <DropdownMenu.Portal forceMount>
+      <TransitionGroup className={s.Menu} enterDuration={350} exitDuration={200} disableAnimations>
+        {open && (
+          <DropdownMenu.SubContent key="submenu" className={s.MenuList}
+            sideOffset={sideOffset} alignOffset={alignOffset}
+            avoidCollisions collisionPadding={{ bottom: 30, top: 30, left: 12, right: 12 }}
+            onEscapeKeyDown={preventDefaultHandler}
+            style={toCssVariables({ "menu-width": width, "menu-min-width": minWidth, "menu-max-height": maxHeight })}
+          >
+            {children}
+          </DropdownMenu.SubContent>
+        )}
+      </TransitionGroup>
+    </DropdownMenu.Portal>
+  )
+}
+
+// --- RadioGroup / RadioItem ---
+export type MenuRadioGroupProps<T extends string> = { value: T; onChange: (value: T) => void; children: ReactNode; indicatorPosition?: "start" | "end" }
+
+const RadioGroup = <T extends string>({ children, value, onChange, indicatorPosition = "end", ...props }: MenuRadioGroupProps<T>) => (
+  <DropdownMenu.RadioGroup {...props} value={value} onValueChange={(v: string) => onChange(v as T)} data-indicator-position={indicatorPosition}>
+    {children}
+  </DropdownMenu.RadioGroup>
+)
+
+export type MenuRadioItemProps<T extends string> = { value: T; className?: string; children: ReactNode; onSelect?: DropdownMenu.DropdownMenuItemProps["onSelect"]; disabled?: boolean }
+
+const RadioItem = <T extends string>({ className, children, ...props }: MenuRadioItemProps<T>) => (
+  <DropdownMenu.RadioItem className={clsx(s.MenuItem, s.RadioItem, className)} {...props}>
+    <div className={s.PressableInner}>
+      <div className={s.RadioIndicator}><DropdownMenu.ItemIndicator className={s.RadioIndicatorActive} /></div>
+      {children}
+    </div>
+  </DropdownMenu.RadioItem>
+)
+
+// --- CheckboxItem ---
+export type MenuCheckboxItemProps = {
+  checked?: DropdownMenu.DropdownMenuCheckboxItemProps["checked"]
+  onCheckedChange?: DropdownMenu.DropdownMenuCheckboxItemProps["onCheckedChange"]
+  className?: string
+  children: ReactNode
+  onSelect?: DropdownMenu.DropdownMenuItemProps["onSelect"]
+  disabled?: boolean
+  indicatorPosition?: "start" | "end"
+  indicatorVariant?: "solid" | "ghost"
+}
+
+const CheckboxItem = ({ className, children, indicatorPosition = "end", indicatorVariant = "solid", ...props }: MenuCheckboxItemProps) => (
+  <DropdownMenu.CheckboxItem className={clsx(s.MenuItem, s.CheckboxItem, className)} {...props}
+    data-indicator-position={indicatorPosition} data-indicator-variant={indicatorVariant}
+  >
+    <div className={s.PressableInner}>
+      <div className={s.CheckboxIndicator}>
+        <DropdownMenu.ItemIndicator>
+          {indicatorVariant === "ghost"
+            ? <Check className="size-4" />
+            : <div className={s.CheckboxCircle}><Check className="size-4" /></div>
+          }
+        </DropdownMenu.ItemIndicator>
+      </div>
+      {children}
+    </div>
+  </DropdownMenu.CheckboxItem>
+)
+
+// --- Attach sub-components ---
+Menu.Content = Content
+Menu.Item = Item
+Menu.ItemActions = ItemActions
+Menu.ItemAction = ItemAction
+Menu.Link = Link
+Menu.Separator = Separator
+Menu.Trigger = Trigger
+Menu.Sub = Sub
+Menu.SubTrigger = SubTrigger
+Menu.SubContent = SubContent
+Menu.CheckboxItem = CheckboxItem
+Menu.RadioGroup = RadioGroup
+Menu.RadioItem = RadioItem
