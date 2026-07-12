@@ -31,15 +31,12 @@
 			{item.label}
 		</div>
 
-		<!-- Radio indicator at end (Radix UI RadioItem style) -->
-		<div class="w-[18px] h-[18px] shrink-0 flex items-center justify-center rounded-full
-			border-[1.5px] transition-colors duration-100
-			{value === item.value
-				? 'border-gray-900 dark:border-white'
-				: 'border-gray-300 dark:border-gray-600'}">
-			{#if value === item.value}
-				<div class="w-[8px] h-[8px] rounded-full bg-gray-900 dark:bg-white"></div>
-			{/if}
-		</div>
+		{#if value === item.value}
+			<svg class="w-5 h-5 shrink-0 text-gray-900 dark:text-white" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+				<path d="M18.063 5.674a1 1 0 0 1 .263 1.39l-7.5 11a1 1 0 0 1-1.533.143l-4.5-4.5a1 1 0 1 1 1.414-1.414l3.647 3.647 6.82-10.003a1 1 0 0 1 1.39-.263Z" fill="currentColor"/>
+			</svg>
+		{:else}
+			<div class="w-5 h-5 shrink-0"></div>
+		{/if}
 	</div>
 </div>
