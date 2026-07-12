@@ -46,6 +46,14 @@
 
 	export let selectedTab: string | null = null;
 
+	let prevShow = false;
+	$: if (show && !prevShow) {
+		selectedTab = null;
+		prevShow = true;
+	} else if (!show) {
+		prevShow = false;
+	}
+
 	// ── Archived chats state ──────────────────────────────────────
 	let archivedChatList: any[] | null = null;
 	let archivedPage = 1;
