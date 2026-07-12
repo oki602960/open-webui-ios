@@ -121,12 +121,6 @@
 			on:touchmove={handleTouchMove}
 			on:touchend={handleTouchEnd}
 		>
-			<div
-				class="flex justify-center pt-2.5 pb-1 flex-shrink-0 cursor-grab active:cursor-grabbing"
-				on:mousedown={handleMouseDown}
-			>
-				<div class="w-9 h-[5px] rounded-full bg-[#d1d1d6] dark:bg-[#48484a]"></div>
-			</div>
 			<slot />
 		</div>
 	</div>
