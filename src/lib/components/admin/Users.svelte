@@ -1,5 +1,5 @@
 <script>
-        import { getContext, tick, onMount } from 'svelte';
+        import { getContext, onMount } from 'svelte';
         import { toast } from 'svelte-sonner';
 
         import { goto } from '$app/navigation';

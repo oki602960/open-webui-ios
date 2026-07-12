@@ -9,14 +9,13 @@
         import { page } from '$app/stores';
         import { fade } from 'svelte/transition';
 
-        import { getModels, getToolServersData, getVersionUpdates } from '$lib/apis';
+        import { getModels, getToolServersData } from '$lib/apis';
         import { getTools } from '$lib/apis/tools';
         import { getBanners } from '$lib/apis/configs';
         import { getTerminalServers } from '$lib/apis/terminal';
         import { getUserSettings } from '$lib/apis/users';
 
         import { WEBUI_VERSION, WEBUI_API_BASE_URL } from '$lib/constants';
-        import { compareVersion } from '$lib/utils';
 
         import {
                 config,
@@ -31,7 +30,6 @@
                 showSettings,
                 showAdminPanel,
                 showShortcuts,
-                showChangelog,
                 temporaryChatEnabled,
                 toolServers,
                 terminalServers,
@@ -45,9 +43,7 @@
         import Sidebar from '$lib/components/layout/Sidebar.svelte';
         import SettingsModal from '$lib/components/chat/SettingsModal.svelte';
         import AdminModal from '$lib/components/admin/AdminModal.svelte';
-        import ChangelogModal from '$lib/components/ChangelogModal.svelte';
         import AccountPending from '$lib/components/layout/Overlay/AccountPending.svelte';
-        import UpdateInfoToast from '$lib/components/layout/UpdateInfoToast.svelte';
         import Spinner from '$lib/components/common/Spinner.svelte';
         import { Shortcut, shortcuts } from '$lib/shortcuts';
 
@@ -56,8 +52,6 @@
         let loaded = false;
         let DB = null;
         let localDBChats = [];
-
-        let version;
 
         const clearChatInputStorage = () => {
                 const chatInputKeys = Object.keys(localStorage).filter((key) => key.startsWith('chat-input'));
@@ -318,11 +312,6 @@
                 };
                 setupKeyboardShortcuts();
 
-                // Changelog dialog disabled
-                // if ($user?.role === 'admin' && ($settings?.showChangelog ?? true)) {
-                //      showChangelog.set($settings?.version !== $config.version);
-                // }
-
                 if ($user?.role === 'admin' || ($user?.permissions?.chat?.temporary ?? true)) {
                         if ($page.url.searchParams.get('temporary-chat') === 'true') {
                                 temporaryChatEnabled.set(true);
@@ -333,8 +322,6 @@
                         }
                 }
 
-                // Version update check disabled
-                // if ($user?.role === 'admin' && $config?.features?.enable_version_update_check) { ... }
                 // Persist showControls: track open/close state separately from saved size
                 // chatControlsSize always retains the last width for openPane()
                 await showControls.set(!$mobile ? localStorage.showControls === 'true' : false);
@@ -357,20 +344,10 @@
                 loaded = true;
         });
 
-        const checkForVersionUpdates = async () => {
-                version = await getVersionUpdates(localStorage.token).catch((error) => {
-                        return {
-                                current: WEBUI_VERSION,
-                                latest: WEBUI_VERSION
-                        };
-                });
-        };
 </script>
 
 <SettingsModal bind:show={$showSettings} />
 <AdminModal bind:show={$showAdminPanel} />
-<!-- ChangelogModal disabled -->
-<!-- UpdateInfoToast disabled -->
 
 {#if $user}
         <div class="app relative">
