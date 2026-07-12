@@ -120,7 +120,7 @@
                                                         <div class="opacity-70">
                                                                 <svelte:component this={item.icon} className="w-[18px] h-[18px]" />
                                                         </div>
-                                                        <span class="whitespace-nowrap font-medium">{$i18n.t(item.label)}</span>
+                                                        <span class="whitespace-nowrap font-normal">{$i18n.t(item.label)}</span>
                                                 </button>
                                         {/each}
                                 </nav>
