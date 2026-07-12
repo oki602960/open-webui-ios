@@ -112,7 +112,7 @@
 		}}
 	>
 		<div
-			class="bg-[#f2f2f7] dark:bg-[#1c1c1e] rounded-t-[1.5rem] shadow-2xl w-full overflow-hidden flex flex-col h-[92dvh] touch-none select-none {className}"
+			class="bg-[#f2f1f6] dark:bg-[#1c1c1e] rounded-t-[1.5rem] shadow-2xl w-full overflow-hidden flex flex-col h-[92dvh] touch-none select-none {className}"
 			in:slideUp
 			out:slideDown
 			style={dragY !== 0 ? `transform: translateY(${dragY}px)` : undefined}

@@ -66,6 +66,7 @@ declare module '$env/static/private' {
 	export const PGPASSWORD: string;
 	export const XDG_CONFIG_HOME: string;
 	export const depsTargetTarget: string;
+	export const REPL_ORG_ID: string;
 	export const REPLIT_LD_AUDIT: string;
 	export const stdenv: string;
 	export const COLOR: string;
@@ -77,13 +78,11 @@ declare module '$env/static/private' {
 	export const NPM_CONFIG_REGISTRY: string;
 	export const npm_config_globalconfig: string;
 	export const EDITOR: string;
-	export const REPLIT_USER: string;
 	export const phases: string;
 	export const PWD: string;
 	export const SOURCE_DATE_EPOCH: string;
 	export const NIX_ENFORCE_NO_NATIVE: string;
 	export const REPLIT_DB_URL: string;
-	export const REPLIT_SESSION: string;
 	export const NIX_PATH: string;
 	export const npm_config_init_module: string;
 	export const REPLIT_EXPO_DEV_DOMAIN: string;
@@ -99,6 +98,7 @@ declare module '$env/static/private' {
 	export const NIX_BINTOOLS: string;
 	export const LANG: string;
 	export const CONNECTORS_HOSTNAME: string;
+	export const REPL_ORG_IS_ENTERPRISE: string;
 	export const REPL_IDENTITY: string;
 	export const LS_COLORS: string;
 	export const depsTargetTargetPropagated: string;
@@ -161,7 +161,6 @@ declare module '$env/static/private' {
 	export const UV_PYTHON_PREFERENCE: string;
 	export const PGDATABASE: string;
 	export const patches: string;
-	export const REPLIT_USERID: string;
 	export const PROMPT_DIRTRIM: string;
 	export const REPL_IN_MICROVM: string;
 	export const LIBGL_DRIVERS_PATH: string;
@@ -175,6 +174,7 @@ declare module '$env/static/private' {
 	export const REPLIT_PID2: string;
 	export const depsBuildTarget: string;
 	export const OBJCOPY: string;
+	export const REPL_ORG_TYPE: string;
 	export const PGHOST: string;
 	export const out: string;
 	export const npm_package_json: string;
@@ -329,6 +329,7 @@ declare module '$env/dynamic/private' {
 		PGPASSWORD: string;
 		XDG_CONFIG_HOME: string;
 		depsTargetTarget: string;
+		REPL_ORG_ID: string;
 		REPLIT_LD_AUDIT: string;
 		stdenv: string;
 		COLOR: string;
@@ -340,13 +341,11 @@ declare module '$env/dynamic/private' {
 		NPM_CONFIG_REGISTRY: string;
 		npm_config_globalconfig: string;
 		EDITOR: string;
-		REPLIT_USER: string;
 		phases: string;
 		PWD: string;
 		SOURCE_DATE_EPOCH: string;
 		NIX_ENFORCE_NO_NATIVE: string;
 		REPLIT_DB_URL: string;
-		REPLIT_SESSION: string;
 		NIX_PATH: string;
 		npm_config_init_module: string;
 		REPLIT_EXPO_DEV_DOMAIN: string;
@@ -362,6 +361,7 @@ declare module '$env/dynamic/private' {
 		NIX_BINTOOLS: string;
 		LANG: string;
 		CONNECTORS_HOSTNAME: string;
+		REPL_ORG_IS_ENTERPRISE: string;
 		REPL_IDENTITY: string;
 		LS_COLORS: string;
 		depsTargetTargetPropagated: string;
@@ -424,7 +424,6 @@ declare module '$env/dynamic/private' {
 		UV_PYTHON_PREFERENCE: string;
 		PGDATABASE: string;
 		patches: string;
-		REPLIT_USERID: string;
 		PROMPT_DIRTRIM: string;
 		REPL_IN_MICROVM: string;
 		LIBGL_DRIVERS_PATH: string;
@@ -438,6 +437,7 @@ declare module '$env/dynamic/private' {
 		REPLIT_PID2: string;
 		depsBuildTarget: string;
 		OBJCOPY: string;
+		REPL_ORG_TYPE: string;
 		PGHOST: string;
 		out: string;
 		npm_package_json: string;
