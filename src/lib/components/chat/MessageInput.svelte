@@ -74,11 +74,18 @@
                 );
         };
 
+        // Below this height the visual-viewport delta is treated as noise (iOS
+        // rubber-band scroll, address bar / home indicator transitions) rather than a
+        // real on-screen keyboard. This keeps the fixed input anchored to the safe
+        // area at rest and only lifts it when the keyboard actually opens.
+        const KEYBOARD_MIN_INSET = 120;
+
         const updateKeyboardInset = () => {
                 if (typeof window === 'undefined') return;
                 const vv = window.visualViewport;
-                const inset = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-                document.documentElement.style.setProperty('--chat-keyboard-inset', `${Math.round(inset)}px`);
+                const raw = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+                const inset = raw >= KEYBOARD_MIN_INSET ? Math.round(raw) : 0;
+                document.documentElement.style.setProperty('--chat-keyboard-inset', `${inset}px`);
                 updateChatInputHeight();
         };
 
