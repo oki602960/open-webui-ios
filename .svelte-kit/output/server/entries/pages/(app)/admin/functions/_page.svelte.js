@@ -1,0 +1,1 @@
+import{s as u,u as p}from"../../../../../chunks/root.js";import{C as i}from"../../../../../chunks/index3.js";import{F as f}from"../../../../../chunks/Functions.js";function l(t,n){t.component(s=>{var o;u(o??={},"$functions",i)!==null?(s.push("<!--[0-->"),f(s)):s.push("<!--[-1-->"),s.push("<!--]-->"),o&&p(o)})}export{l as default};

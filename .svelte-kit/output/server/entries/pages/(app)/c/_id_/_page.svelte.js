@@ -1,0 +1,1 @@
+import{s as a,u as p}from"../../../../../chunks/root.js";import{p as t}from"../../../../../chunks/stores.js";import{C as e}from"../../../../../chunks/Chat.js";function n(o,m){o.component(r=>{var s;e(r,{chatIdProp:a(s??={},"$page",t).params.id}),s&&p(s)})}export{n as default};

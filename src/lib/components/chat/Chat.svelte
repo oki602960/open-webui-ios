@@ -2973,7 +2973,7 @@
 />
 
 <div
-        class="h-screen max-h-[100svh] transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
+        class="h-full max-h-full transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
         id="chat-container"
 >
         {#if !loading}

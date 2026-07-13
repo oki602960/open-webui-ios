@@ -1,0 +1,160 @@
+Pełna konfiguracja Safe Area
+1. HTML <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+2. CSS — globalne zmienne + reset
+:root {
+--sat: env(safe-area-inset-top, 0px);
+--sar: env(safe-area-inset-right, 0px);
+--sab: env(safe-area-inset-bottom, 0px);
+--sal: env(safe-area-inset-left, 0px);
+}
+
+/* Reset body żeby nie było overflow */
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+}
+
+3. Layout wrapper
+.app-wrapper {
+min-height: 100dvh; /* dynamic viewport height */
+padding-top: var(--sat);
+padding-right: var(--sar);
+padding-bottom: var(--sab);
+padding-left: var(--sal);
+box-sizing: border-box;
+}
+
+4. Fixed elementy (header / footer / drawer)
+/* Header */
+.header {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+height: calc(60px + var(--sat));
+padding-top: var(--sat);
+padding-left: max(16px, var(--sal));
+padding-right: max(16px, var(--sar));
+z-index: 100;
+}
+
+/* Footer / Tab bar */
+.tabbar {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+height: calc(56px + var(--sab));
+padding-bottom: var(--sab);
+padding-left: max(16px, var(--sal));
+padding-right: max(16px, var(--sar));
+z-index: 100;
+}
+
+/* Side drawer */
+.drawer {
+padding-top: var(--sat);
+padding-bottom: var(--sab);
+padding-left: var(--sal);
+}
+
+5. Scroll content (żeby nie chować się pod fixed elementami)
+.main-content {
+padding-top: calc(60px + var(--sat)); /* wysokość headera */
+padding-bottom: calc(56px + var(--sab)); /* wysokość tabbar */
+overflow-y: auto;
+-webkit-overflow-scrolling: touch; /* płynny scroll iOS */
+}
+
+6. Fullscreen modal / overlay
+.modal {
+position: fixed;
+inset: 0;
+padding-top: var(--sat);
+padding-right: var(--sar);
+padding-bottom: var(--sab);
+padding-left: var(--sal);
+}
+
+7. Tailwind — pełna konfiguracja pluginu
+// tailwind.config.js
+const plugin = require('tailwindcss/plugin')
+
+module.exports = {
+theme: {
+extend: {
+spacing: {
+'safe-top': 'env(safe-area-inset-top, 0px)',
+'safe-right': 'env(safe-area-inset-right, 0px)',
+'safe-bottom': 'env(safe-area-inset-bottom, 0px)',
+'safe-left': 'env(safe-area-inset-left, 0px)',
+},
+height: {
+'screen-safe': 'calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))',
+},
+minHeight: {
+'screen-safe': 'calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))',
+},
+}
+},
+plugins: [
+plugin(function ({ addUtilities }) {
+addUtilities({
+'.pb-safe': { paddingBottom: 'env(safe-area-inset-bottom, 0px)' },
+'.pt-safe': { paddingTop: 'env(safe-area-inset-top, 0px)' },
+'.pl-safe': { paddingLeft: 'env(safe-area-inset-left, 0px)' },
+'.pr-safe': { paddingRight: 'env(safe-area-inset-right, 0px)' },
+'.px-safe': {
+paddingLeft: 'env(safe-area-inset-left, 0px)',
+paddingRight: 'env(safe-area-inset-right, 0px)',
+},
+'.py-safe': {
+paddingTop: 'env(safe-area-inset-top, 0px)',
+paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+},
+'.inset-safe': {
+paddingTop: 'env(safe-area-inset-top, 0px)',
+paddingRight: 'env(safe-area-inset-right, 0px)',
+paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+paddingLeft: 'env(safe-area-inset-left, 0px)',
+},
+})
+})
+]
+}
+
+8. React Native / Expo (jeśli dotyczy)
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
+
+// App root
+export default function App() {
+return (
+<SafeAreaProvider>
+<SafeAreaView edges={['top', 'bottom', 'left', 'right']}>
+{/* zawartość */}
+</SafeAreaView>
+</SafeAreaProvider>
+)
+}
+
+// Hook w komponentach
+function MyComponent() {
+const insets = useSafeAreaInsets()
+return (
+<View style={{ paddingBottom: insets.bottom, paddingTop: insets.top }}>
+{/* zawartość */}
+</View>
+)
+}
+
+9. Testowanie w przeglądarce (DevTools)
+/* Symulacja notch do testów */
+:root {
+--sat: 44px; /* iPhone notch */
+--sab: 34px; /* iPhone home indicator */
+--sal: 0px;
+--sar: 0px;

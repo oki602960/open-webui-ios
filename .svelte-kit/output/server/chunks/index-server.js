@@ -1,0 +1,1 @@
+import{E as o,B as u,F as n}from"./root.js";import"clsx";function s(t){o.r.on_destroy(t)}function e(){return u}function i(){n("mount")}function r(){n("unmount")}async function f(){}export{e as c,i as m,s as o,f as t,r as u};

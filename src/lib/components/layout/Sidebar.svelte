@@ -797,7 +797,7 @@
         <div
                 bind:this={navElement}
                 id="sidebar"
-                class="h-screen max-h-[100svh] min-h-screen select-none shrink-0 overflow-x-hidden text-gray-900 dark:text-gray-200 text-sm {$mobile
+                class="{$mobile ? 'h-screen max-h-[100svh]' : 'h-full'} select-none shrink-0 overflow-x-hidden text-gray-900 dark:text-gray-200 text-sm {$mobile
                         ? 'bg-[#f6f6f6] dark:bg-[#181818] fixed top-0 left-0 z-50'
                         : `${$showSidebar
                                         ? 'bg-[#f9f9f9] dark:bg-[#212121]'
@@ -810,7 +810,7 @@
         >
                 <div class="flex flex-col h-full">
                         <div
-                                class="w-full pt-[7px] pb-2 px-2 flex flex-col text-black dark:text-white h-full {$mobile ? 'bg-[#f6f6f6] dark:bg-[#181818]' : 'bg-[#f9f9f9] dark:bg-[#212121]'}"
+                                class="w-full px-2 flex flex-col text-black dark:text-white h-full {$mobile ? 'pt-[calc(env(safe-area-inset-top)+7px)] pb-[calc(env(safe-area-inset-bottom)+0.5rem)] bg-[#f6f6f6] dark:bg-[#181818]' : 'pt-[7px] pb-2 bg-[#f9f9f9] dark:bg-[#212121]'}"
                         >
                 <div class="flex flex-col">
                         <div class="pb-1.5">

@@ -296,7 +296,7 @@
 </svelte:head>
 
 <div
-	class="h-screen max-h-[100svh] transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
+	class="h-full max-h-full transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
 	id="channel-container"
 >
 	<PaneGroup direction="horizontal" class="w-full h-full">
@@ -400,7 +400,7 @@
 						threadId = null;
 					}}
 				>
-					<div class=" {threadId !== null ? ' h-screen  w-full' : 'px-6 py-4'} h-full">
+					<div class=" {threadId !== null ? ' w-full' : 'px-6 py-4'} h-full">
 						<Thread
 							{threadId}
 							{channel}

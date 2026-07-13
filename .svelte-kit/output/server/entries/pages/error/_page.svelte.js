@@ -1,0 +1,1 @@
+import"clsx";import{g as t}from"../../../chunks/root.js";import"@sveltejs/kit/internal";import"../../../chunks/exports.js";import"../../../chunks/utils2.js";import"@sveltejs/kit/internal/server";import"../../../chunks/state.svelte.js";import"../../../chunks/index3.js";function g(p,i){p.component(o=>{t("i18n"),o.push("<!--[-1-->"),o.push("<!--]-->")})}export{g as default};
