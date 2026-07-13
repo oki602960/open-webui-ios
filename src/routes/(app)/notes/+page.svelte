@@ -40,7 +40,7 @@
 
 {#if loaded}
 	<div
-		class=" flex flex-col w-full h-screen max-h-[100dvh] transition-width duration-200 ease-in-out min-w-0  max-w-full"
+		class=" flex flex-col w-full h-screen max-h-[100svh] transition-width duration-200 ease-in-out min-w-0  max-w-full"
 	>
 		<nav class="   px-2 pt-1.5 backdrop-blur-xl w-full drag-region">
 			<div class=" flex items-center">

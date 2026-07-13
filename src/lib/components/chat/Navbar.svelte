@@ -76,7 +76,7 @@
 />
 
 <nav
-        class="sticky top-0 z-30 w-full pt-[7px] pb-2 -mb-12 flex flex-col items-center drag-region"
+        class="sticky top-0 z-30 w-full pt-[calc(env(safe-area-inset-top)+7px)] pb-2 -mb-12 flex flex-col items-center drag-region"
 >
         <div class="flex items-center w-full pl-1.5 pr-1">
                 <div

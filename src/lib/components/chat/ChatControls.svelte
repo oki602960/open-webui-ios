@@ -280,12 +280,12 @@
                 <Drawer
                         show={$showControls}
                         onClose={() => showControls.set(false)}
-                        className="min-h-[100dvh] !bg-white dark:!bg-gray-850"
+                        className="min-h-[100svh] !bg-white dark:!bg-gray-850"
                 >
-                        <div class="h-[100dvh] flex flex-col">
+                        <div class="h-[100svh] flex flex-col">
                                 {#if $showCallOverlay}
                                         <div
-                                                class="h-full max-h-[100dvh] bg-white text-gray-700 dark:bg-black dark:text-gray-300 flex justify-center"
+                                                class="h-full max-h-[100svh] bg-white text-gray-700 dark:bg-black dark:text-gray-300 flex justify-center"
                                         >
                                                 <CallOverlay
                                                         bind:files

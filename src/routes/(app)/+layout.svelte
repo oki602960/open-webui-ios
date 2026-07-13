@@ -352,7 +352,7 @@
 {#if $user}
         <div class="app relative">
                 <div
-                        class=" text-gray-700 dark:text-gray-100 bg-white md:bg-[#fcfcfc] dark:bg-black h-screen max-h-[100dvh] overflow-x-hidden overflow-y-auto flex flex-row justify-end"
+                        class=" text-gray-700 dark:text-gray-100 bg-white md:bg-[#fcfcfc] dark:bg-black h-screen max-h-[100svh] overflow-x-hidden overflow-y-auto flex flex-row justify-end"
                 >
                         {#if !['user', 'admin'].includes($user?.role)}
                                 <AccountPending />

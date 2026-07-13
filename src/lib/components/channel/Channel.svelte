@@ -296,7 +296,7 @@
 </svelte:head>
 
 <div
-	class="h-screen max-h-[100dvh] transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
+	class="h-screen max-h-[100svh] transition-width duration-200 ease-in-out min-w-0  w-full max-w-full flex flex-col"
 	id="channel-container"
 >
 	<PaneGroup direction="horizontal" class="w-full h-full">

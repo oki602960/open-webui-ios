@@ -498,7 +498,7 @@
         className="bg-[#f9f9f9] dark:bg-[#141414] rounded-[1.5rem] overflow-hidden"
 >
         <div
-                class="font-inter flex text-gray-700 dark:text-gray-100 h-[560px] max-h-[calc(100dvh-4rem)] overflow-hidden"
+                class="font-inter flex text-gray-700 dark:text-gray-100 h-[560px] max-h-[calc(100svh-4rem)] overflow-hidden"
         >
                 <!-- sidebar -->
                 <div

@@ -290,7 +290,7 @@ class Pipe:
 	<div class="mx-auto w-full md:px-0 h-full">
 		<form
 			bind:this={formElement}
-			class=" flex flex-col max-h-[100dvh] h-full"
+			class=" flex flex-col max-h-[100svh] h-full"
 			on:submit|preventDefault={() => {
 				if (edit) {
 					submitHandler();

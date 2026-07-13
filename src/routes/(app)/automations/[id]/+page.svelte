@@ -48,7 +48,7 @@
 	<AutomationEditor {automation} />
 {:else}
 	<div
-		class="w-full h-screen max-h-[100dvh] flex justify-center items-center transition-width duration-200 ease-in-out min-w-0 "
+		class="w-full h-screen max-h-[100svh] flex justify-center items-center transition-width duration-200 ease-in-out min-w-0 "
 	>
 		<Spinner className="size-5" />
 	</div>

@@ -797,7 +797,7 @@
         <div
                 bind:this={navElement}
                 id="sidebar"
-                class="h-screen max-h-[100dvh] min-h-screen select-none shrink-0 overflow-x-hidden text-gray-900 dark:text-gray-200 text-sm {$mobile
+                class="h-screen max-h-[100svh] min-h-screen select-none shrink-0 overflow-x-hidden text-gray-900 dark:text-gray-200 text-sm {$mobile
                         ? 'bg-[#f6f6f6] dark:bg-[#181818] fixed top-0 left-0 z-50'
                         : `${$showSidebar
                                         ? 'bg-[#f9f9f9] dark:bg-[#212121]'

@@ -214,7 +214,7 @@
 </DeleteConfirmDialog>
 
 <div
-	class="flex flex-col w-full h-screen max-h-[100dvh] transition-width duration-200 ease-in-out min-w-0  max-w-full"
+	class="flex flex-col w-full h-screen max-h-[100svh] transition-width duration-200 ease-in-out min-w-0  max-w-full"
 >
 	<div class="flex-1 max-h-full flex flex-col pt-3 pb-1 px-3 md:px-[18px]">
 		<!-- Header Segment (Shrink-0 so it doesn't compress) -->

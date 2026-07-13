@@ -378,7 +378,7 @@
 
 {#if edit}
 	<!-- Edit mode: Read-only view with history -->
-	<div class="flex flex-col w-full h-full max-h-[100dvh]">
+	<div class="flex flex-col w-full h-full max-h-[100svh]">
 		<!-- Header -->
 		<div class="flex items-start justify-between gap-4 shrink-0">
 			<div class="min-w-0 flex-1">
