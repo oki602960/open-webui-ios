@@ -81,7 +81,7 @@
                         >
         
 
-                                <div class="{attributes?.type === 'reasoning' ? 'text-sm' : ''}">
+                                <div class="{attributes?.type === 'reasoning' ? 'text-base font-normal' : ''}">
                                         {#if attributes?.type === 'reasoning'}
                                                 {#if (attributes?.done === 'true' || messageDone) && attributes?.duration}
                                                         {#if attributes.duration < 1}
