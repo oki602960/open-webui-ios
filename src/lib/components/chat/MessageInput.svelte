@@ -86,6 +86,12 @@
                 const raw = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
                 const inset = raw >= KEYBOARD_MIN_INSET ? Math.round(raw) : 0;
                 document.documentElement.style.setProperty('--chat-keyboard-inset', `${inset}px`);
+                // On iOS, Safari scrolls the window upward when a text input is focused,
+                // pushing the header off-screen. Reset the scroll immediately; the fixed
+                // input shell handles its own positioning via --chat-keyboard-inset.
+                if (vv && vv.offsetTop > 0 && document.documentElement.classList.contains('ios')) {
+                        window.scrollTo(0, 0);
+                }
                 updateChatInputHeight();
         };
 
