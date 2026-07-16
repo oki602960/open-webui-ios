@@ -53,6 +53,10 @@
         let DB = null;
         let localDBChats = [];
 
+        // iOS keyboard scroll pinning targets (bound in the template below)
+        let appElement: HTMLElement;
+        let appInnerElement: HTMLElement;
+
         const clearChatInputStorage = () => {
                 const chatInputKeys = Object.keys(localStorage).filter((key) => key.startsWith('chat-input'));
                 if (chatInputKeys.length > 0) {
@@ -344,15 +348,136 @@
                 loaded = true;
         });
 
+        // --- iOS keyboard scroll pinning ------------------------------------------
+        // All iOS browsers (WebKit) ignore interactive-widget and, when a text field
+        // is focused, asynchronously scroll every scrollable ancestor — including
+        // overflow:hidden containers and the window — to "reveal" the input during
+        // the keyboard animation. Our chat input is position:fixed and already
+        // visible, so those reveal-scrolls only push the header off-screen.
+        // None of the containers pinned here is ever legitimately scrolled (the
+        // chat messages list scrolls internally, deeper in the tree), so forcing
+        // them back to 0 during keyboard transitions is always safe. Android is
+        // untouched: this entire block is gated on html.ios.
+        onMount(() => {
+                if (!document.documentElement.classList.contains('ios')) return;
+
+                // Only true text-entry controls summon the on-screen keyboard;
+                // checkbox/range/file/button inputs must not activate pinning.
+                const TEXT_INPUT_TYPES = new Set([
+                        'text', 'search', 'email', 'url', 'tel', 'password', 'number',
+                        'date', 'datetime-local', 'month', 'time', 'week'
+                ]);
+                const isTextField = (t: EventTarget | null): boolean => {
+                        const el = t as HTMLElement | null;
+                        if (!el || !el.tagName) return false;
+                        if (el.tagName === 'TEXTAREA' || el.isContentEditable === true) return true;
+                        return el.tagName === 'INPUT' && TEXT_INPUT_TYPES.has((el as HTMLInputElement).type);
+                };
+
+                let lastBlurAt = -Infinity;
+                // Pinning is active while a text field is focused (keyboard open /
+                // opening) and briefly after blur (keyboard close animation).
+                const pinningActive = () =>
+                        isTextField(document.activeElement) || performance.now() - lastBlurAt < 1200;
+
+                // Gate on an actual keyboard-driven viewport disturbance. Hardware-
+                // keyboard iPads never disturb the visual viewport (no pinning needed),
+                // and pinch-zoom (scale > 1) must never be fought — accessibility
+                // panning takes precedence over header pinning.
+                const keyboardEngaged = () => {
+                        const v = window.visualViewport;
+                        if (!v) return false;
+                        if (v.scale > 1.01) return false;
+                        return v.offsetTop > 0 || window.innerHeight - v.height - v.offsetTop > 1;
+                };
+
+                const pinScroll = () => {
+                        if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
+                        const targets: (Element | null)[] = [
+                                document.scrollingElement,
+                                document.documentElement,
+                                document.body,
+                                appElement,
+                                appInnerElement
+                        ];
+                        for (const el of targets) {
+                                if (!el) continue;
+                                if (el.scrollTop !== 0) el.scrollTop = 0;
+                                if (el.scrollLeft !== 0) el.scrollLeft = 0;
+                        }
+                };
+
+                // Safari applies reveal-scrolls asynchronously through the keyboard
+                // animation and not all of them fire scroll events, so pin every frame
+                // for the duration of the transition window.
+                let rafId = 0;
+                const PIN_LOOP_MS = 900;
+                const startPinLoop = () => {
+                        cancelAnimationFrame(rafId);
+                        const startedAt = performance.now();
+                        const loop = () => {
+                                if (keyboardEngaged()) pinScroll();
+                                if (performance.now() - startedAt < PIN_LOOP_MS) {
+                                        rafId = requestAnimationFrame(loop);
+                                }
+                        };
+                        rafId = requestAnimationFrame(loop);
+                };
+
+                // Event-driven safety net: capture phase sees scrolls of inner
+                // containers too; reset pinned containers the moment they budge.
+                const onAnyScroll = (e: Event) => {
+                        if (!pinningActive() || !keyboardEngaged()) return;
+                        const t = e.target;
+                        if (
+                                t === document ||
+                                t === document.documentElement ||
+                                t === document.body ||
+                                t === appElement ||
+                                t === appInnerElement
+                        ) {
+                                pinScroll();
+                        }
+                };
+
+                const onFocusIn = (e: FocusEvent) => {
+                        if (isTextField(e.target)) startPinLoop();
+                };
+                const onFocusOut = (e: FocusEvent) => {
+                        if (isTextField(e.target)) {
+                                lastBlurAt = performance.now();
+                                startPinLoop();
+                        }
+                };
+                const onViewportResize = () => {
+                        if (pinningActive()) startPinLoop();
+                };
+
+                const vv = window.visualViewport;
+                document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true });
+                document.addEventListener('focusin', onFocusIn);
+                document.addEventListener('focusout', onFocusOut);
+                vv?.addEventListener('resize', onViewportResize);
+
+                return () => {
+                        cancelAnimationFrame(rafId);
+                        document.removeEventListener('scroll', onAnyScroll, { capture: true });
+                        document.removeEventListener('focusin', onFocusIn);
+                        document.removeEventListener('focusout', onFocusOut);
+                        vv?.removeEventListener('resize', onViewportResize);
+                };
+        });
+
 </script>
 
 <SettingsModal bind:show={$showSettings} />
 <AdminModal bind:show={$showAdminPanel} />
 
 {#if $user}
-        <div class="app relative h-[100svh] overflow-hidden box-border bg-white dark:bg-black" style="padding-top:var(--sat);padding-right:var(--sar);padding-bottom:var(--sab);padding-left:var(--sal)">
+        <div bind:this={appElement} class="app relative h-[100svh] overflow-hidden box-border bg-white dark:bg-black" style="padding-top:var(--sat);padding-right:var(--sar);padding-bottom:var(--sab);padding-left:var(--sal)">
                 <div
-                        class=" text-gray-700 dark:text-gray-100 bg-white md:bg-[#fcfcfc] dark:bg-black h-full max-h-full overflow-x-hidden overflow-y-auto flex flex-row justify-end"
+                        bind:this={appInnerElement}
+			class=" text-gray-700 dark:text-gray-100 bg-white md:bg-[#fcfcfc] dark:bg-black h-full max-h-full overflow-x-hidden overflow-y-auto flex flex-row justify-end"
                 >
                         {#if !['user', 'admin'].includes($user?.role)}
                                 <AccountPending />

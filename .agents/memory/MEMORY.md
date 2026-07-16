@@ -4,3 +4,4 @@
 - [Open WebUI admin panel as modal](openwebui-admin-modal.md) — add `embedded` prop to admin tab components to bypass `$page.url.pathname`-based tabs when reused in a modal instead of routed pages.
 - [Vite fs.allow outside src](vite-fs-allow-outside-src.md) — importing a module from a top-level folder outside `src/` (e.g. `backend/`) 403s in `vite dev` unless added to `server.fs.allow`.
 - [iOS safe-area handling](ios-safe-area.md) — whole app inset via one 4-side safe-area padding on `.app`; children fill it (h-full, not h-screen); only position:fixed overlays (sidebar/input/modals/drawers) self-reserve insets.
+- [iOS keyboard scroll pinning](ios-keyboard-scroll-pinning.md) — interactive-widget meta is IGNORED by iOS; Safari async-scrolls all scrollable ancestors (even overflow:hidden) on focus; fix = pin containers to 0 during keyboard transitions.
