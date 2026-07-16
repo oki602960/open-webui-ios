@@ -1,9 +1,15 @@
 ---
-name: iOS safe-area handling
-description: How the app keeps content out of iOS safe areas (notch/status bar/home indicator).
+name: Safe-area handling (Android only)
+description: Safe-area insets are enabled for Android and disabled for iOS via html.ios CSS class.
 ---
 
-# iOS safe-area strategy
+# Safe-area strategy — Android only, iOS zeroed out
+
+**Current decision:** safe-area insets are applied on Android but NOT on iOS. `app.html` stamps `html.ios` via an inline script (`/iphone|ipad|ipod/i.test(navigator.userAgent)`). `app.css` then overrides `--sat/--sar/--sab/--sal` to `0px` for `html.ios`.
+
+All Svelte components and CSS utilities use `var(--sat/--sar/--sab/--sal)` (never bare `env(safe-area-inset-*)`) so the CSS-var override takes effect everywhere.
+
+# Original iOS safe-area strategy (now Android-only)
 
 **Rule:** On iOS the safe areas must be stationary and content must never render
 under them (top notch/status bar/Dynamic Island, bottom home indicator, and the

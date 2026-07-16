@@ -77,6 +77,7 @@ declare module '$env/static/private' {
 	export const shellHook: string;
 	export const NPM_CONFIG_REGISTRY: string;
 	export const npm_config_globalconfig: string;
+	export const REPLIT_SEMGREP_RUNTIME_PATH: string;
 	export const EDITOR: string;
 	export const phases: string;
 	export const PWD: string;
@@ -340,6 +341,7 @@ declare module '$env/dynamic/private' {
 		shellHook: string;
 		NPM_CONFIG_REGISTRY: string;
 		npm_config_globalconfig: string;
+		REPLIT_SEMGREP_RUNTIME_PATH: string;
 		EDITOR: string;
 		phases: string;
 		PWD: string;

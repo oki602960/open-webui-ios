@@ -234,7 +234,7 @@
 		<div class="flex-1 overflow-y-auto touch-auto" style="-webkit-overflow-scrolling: touch;">
 			{#if !selectedTab}
 				<!-- Main settings list -->
-				<div class="px-4 pt-1 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+				<div class="px-4 pt-1" style="padding-bottom:calc(2rem + var(--sab, 0px))">
 				<!-- Profile (only on main list) -->
 				{#if $user}
 					<div class="flex flex-col items-center pt-3 pb-5">
@@ -313,7 +313,7 @@
 
 			{:else if selectedTab === 'archived_chats'}
 				<!-- Archived Chats Panel -->
-				<div class="flex flex-col h-full px-4 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+				<div class="flex flex-col h-full px-4 pt-2" style="padding-bottom:calc(1rem + var(--sab, 0px))">
 					<!-- Search -->
 					<div class="flex items-center gap-2 bg-white dark:bg-[#2c2c2e] rounded-[1rem] px-3 py-2 mb-3 flex-shrink-0">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-gray-400 flex-shrink-0">
@@ -419,7 +419,7 @@
 
 			{:else}
 				<!-- Settings tab content -->
-				<div class="px-4 pt-3 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+				<div class="px-4 pt-3" style="padding-bottom:calc(2rem + var(--sab, 0px))">
 					<div class="bg-white dark:bg-[#2c2c2e] rounded-[1.5rem] overflow-hidden mb-5">
 						<div class="px-4 py-4 text-gray-700 dark:text-gray-100">
 							{#if selectedTab === 'general'}

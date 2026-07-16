@@ -394,7 +394,7 @@
         @media (max-width: 767px) {
                 .mobile-input-spacer {
                         display: block;
-                        height: calc(var(--chat-input-height, 88px) + env(safe-area-inset-bottom) + 12px);
+                        height: calc(var(--chat-input-height, 88px) + var(--sab, 0px) + 12px);
                         flex-shrink: 0;
                 }
 
@@ -405,7 +405,7 @@
                         bottom: calc(var(--chat-keyboard-inset, 0px) + 2px);
                         z-index: 60;
                         transition: bottom 120ms ease-out;
-                        padding-bottom: env(safe-area-inset-bottom);
+                        padding-bottom: var(--sab, 0px);
                 }
         }
 

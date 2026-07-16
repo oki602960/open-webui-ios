@@ -350,7 +350,7 @@
 <AdminModal bind:show={$showAdminPanel} />
 
 {#if $user}
-        <div class="app relative h-[100svh] overflow-hidden box-border bg-white dark:bg-black pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+        <div class="app relative h-[100svh] overflow-hidden box-border bg-white dark:bg-black" style="padding-top:var(--sat);padding-right:var(--sar);padding-bottom:var(--sab);padding-left:var(--sal)">
                 <div
                         class=" text-gray-700 dark:text-gray-100 bg-white md:bg-[#fcfcfc] dark:bg-black h-full max-h-full overflow-x-hidden overflow-y-auto flex flex-row justify-end"
                 >

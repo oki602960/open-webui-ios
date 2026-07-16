@@ -41,6 +41,18 @@
                 </script>
 
                 <script>
+                        // Detect iOS (iPhone/iPad/iPod) and mark the html element so CSS can
+                        // disable safe-area insets — Android keeps them.
+                        (function () {
+                                var ua = navigator.userAgent || '';
+                                var isIos = /iphone|ipad|ipod/i.test(ua);
+                                if (isIos) {
+                                        document.documentElement.classList.add('ios');
+                                }
+                        })();
+                </script>
+
+                <script>
                         // On page load or when changing themes, best to add inline in `head` to avoid FOUC
                         (() => {
                                 const metaThemeColorTag = document.querySelector('meta[name="theme-color"]');

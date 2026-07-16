@@ -120,7 +120,7 @@
 		<!-- Main Content -->
 		<div class="flex-1 overflow-y-auto touch-auto" style="-webkit-overflow-scrolling: touch;">
 			{#if !selectedTab}
-				<div class="px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+				<div class="px-4 pt-4" style="padding-bottom:calc(2rem + var(--sab, 0px))">
 					<p class="text-[13px] text-[#6b6b6b] dark:text-[#8e8e93] px-4 mb-2 mt-1">
 						{$i18n.t('Settings')}
 					</p>
@@ -171,7 +171,7 @@
 					</div>
 				</div>
 			{:else}
-				<div class="px-4 pt-3 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+				<div class="px-4 pt-3" style="padding-bottom:calc(2rem + var(--sab, 0px))">
 					<div class="bg-white dark:bg-[#2c2c2e] rounded-[1.5rem] overflow-hidden mb-5">
 						<div class="px-4 py-4 text-gray-700 dark:text-gray-100">
 							{#if selectedTab === 'general'}

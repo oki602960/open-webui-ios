@@ -810,7 +810,8 @@
         >
                 <div class="flex flex-col h-full">
                         <div
-                                class="w-full px-2 flex flex-col text-black dark:text-white h-full {$mobile ? 'pt-[calc(env(safe-area-inset-top)+7px)] pb-[calc(env(safe-area-inset-bottom)+0.5rem)] bg-[#f6f6f6] dark:bg-[#181818]' : 'pt-[7px] pb-2 bg-[#f9f9f9] dark:bg-[#212121]'}"
+                                class="w-full px-2 flex flex-col text-black dark:text-white h-full {$mobile ? 'bg-[#f6f6f6] dark:bg-[#181818]' : 'pt-[7px] pb-2 bg-[#f9f9f9] dark:bg-[#212121]'}"
+				style={$mobile ? `padding-top:calc(var(--sat) + 7px);padding-bottom:calc(var(--sab) + 0.5rem)` : ''}
                         >
                 <div class="flex flex-col">
                         <div class="pb-1.5">
