@@ -41,13 +41,28 @@
                 </script>
 
                 <script>
-                        // Detect iOS (iPhone/iPad/iPod) and mark the html element so CSS can
-                        // disable safe-area insets — Android keeps them.
+                        // Detect iOS (iPhone/iPad/iPod) and:
+                        //  1. Mark <html> with class "ios" so CSS can disable safe-area insets.
+                        //  2. Switch the viewport interactive-widget from "resizes-content" to
+                        //     "overlays-content" so the keyboard overlays the layout instead of
+                        //     shrinking it. Without this, Safari shrinks the layout viewport when
+                        //     the keyboard opens and auto-scrolls the overflow-y:auto wrapper,
+                        //     pushing the header off-screen. Android is unaffected.
                         (function () {
                                 var ua = navigator.userAgent || '';
                                 var isIos = /iphone|ipad|ipod/i.test(ua);
                                 if (isIos) {
                                         document.documentElement.classList.add('ios');
+                                        var vp = document.querySelector('meta[name="viewport"]');
+                                        if (vp) {
+                                                vp.setAttribute(
+                                                        'content',
+                                                        vp.getAttribute('content').replace(
+                                                                'interactive-widget=resizes-content',
+                                                                'interactive-widget=overlays-content'
+                                                        )
+                                                );
+                                        }
                                 }
                         })();
                 </script>
