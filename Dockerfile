@@ -1,9 +1,16 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
 FROM nginx:alpine
 
-# Copy pre-built static files (run `npm run build` locally before building this image)
-COPY build/ /usr/share/nginx/html/
-
-# Copy nginx config
+COPY --from=builder /app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
