@@ -4,7 +4,7 @@
 
 # Build outputs
 dist/
-build/
+# build/ — committed for Docker deployment on Render
 *.dist
 
 # Environment variables

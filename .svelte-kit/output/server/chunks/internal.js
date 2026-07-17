@@ -269,4 +269,4 @@ import{r as o}from"./root.js";import"./server.js";let i=null;function p(t){i=t}f
                 }
         </style>
 </html>
-`,error:l},version_hash:"bcnxwp"};async function y(){return{handle:void 0,handleFetch:void 0,handleError:void 0,handleValidationError:void 0,init:void 0,reroute:void 0,transport:void 0}}export{g as a,p as b,f as c,y as g,v as o,a as p,i as r,u as s};
+`,error:l},version_hash:"dtwt1y"};async function y(){return{handle:void 0,handleFetch:void 0,handleError:void 0,handleValidationError:void 0,init:void 0,reroute:void 0,transport:void 0}}export{g as a,p as b,f as c,y as g,v as o,a as p,i as r,u as s};
